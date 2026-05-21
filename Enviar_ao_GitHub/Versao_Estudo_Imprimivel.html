@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adolescentes e atos infracionais — Direito e Psicologia em ação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════════════════════
+   PALETA — Direito clássico (bordô + dourado patrimonial)
+   ════════════════════════════════════════════════════════════ */
+:root{
+  --bordeaux:#7B1E1E;
+  --bordeaux-deep:#4A0F0F;
+  --bordeaux-dark:#2C0808;
+  --bordeaux-light:#A04545;
+  --gold:#C9A557;
+  --gold-soft:#E0C988;
+  --gold-bright:#F4D78B;
+  --gold-deep:#8A7236;
+  --cream:#F5EFE6;
+  --cream-warm:#EFE6D6;
+  --paper:#FBF8F1;
+  --ink:#1A1A1A;
+  --charcoal:#2A2624;
+  --slate:#4A4540;
+  --muted:#6B655F;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;overflow:hidden;background:#000;color:var(--ink);
+  font-family:'Inter',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;}
+body{user-select:none;}
+
+/* ════════════════════════════════════════════════════════════
+   ESTRUTURA + TRANSIÇÕES ENTRE SLIDES (Anim #1, #2)
+   ════════════════════════════════════════════════════════════ */
+.deck{position:relative;width:100vw;height:100vh;overflow:hidden;}
+.slide{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;
+  transition:opacity 1s cubic-bezier(.7,0,.3,1),
+             filter 1s cubic-bezier(.7,0,.3,1),
+             transform 1.2s cubic-bezier(.7,0,.3,1);
+  overflow:hidden;
+  filter:blur(12px);
+  transform:perspective(1000px) translateZ(-600px) scale(0.6);
+}
+.slide.active{opacity:1;visibility:visible;z-index:2;filter:blur(0);transform:perspective(1000px) translateZ(0) scale(1);}
+.slide.leaving{opacity:0;filter:blur(12px);transform:perspective(1000px) translateZ(400px) scale(1.4);}
+
+.slide-inner{
+  width:100%;max-width:1400px;height:100%;
+  padding:5vh 6vw;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;z-index:3;
+}
+
+/* ════════════════════════════════════════════════════════════
+   IMAGEM DE FUNDO POR SLIDE
+   ════════════════════════════════════════════════════════════ */
+.bg-image{
+  position:absolute;inset:0;z-index:0;
+  background-size:cover;background-position:center;
+  filter:brightness(.35) saturate(.7) sepia(.2);
+  transform:scale(1.08);
+  animation:bgDrift 30s ease-in-out infinite alternate;
+}
+@keyframes bgDrift{
+  0%{transform:scale(1.08) translate(0,0);}
+  100%{transform:scale(1.12) translate(-15px,-10px);}
+}
+.bg-overlay{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+}
+
+/* ════════════════════════════════════════════════════════════
+   TIPOGRAFIA
+   ════════════════════════════════════════════════════════════ */
+.kicker{
+  font-family:'Inter',sans-serif;
+  font-size:11px;font-weight:600;
+  letter-spacing:.35em;text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:2.5vh;
+  display:flex;align-items:center;gap:14px;
+}
+.kicker.dark{color:var(--bordeaux);}
+.kicker::before{
+  content:"";width:0;height:1px;background:currentColor;
+  transition:width 1s cubic-bezier(.2,.7,.3,1) .3s;
+}
+.slide.active .kicker::before{width:32px;}
+
+h1.display{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(44px,6.4vw,92px);
+  font-weight:700;line-height:.98;letter-spacing:-.025em;
+}
+h1.display em{font-style:italic;font-weight:400;color:var(--gold-soft);}
+
+h2.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(34px,4.8vw,64px);
+  font-weight:700;line-height:1.05;letter-spacing:-.018em;
+  margin-bottom:2vh;
+}
+h2.section-title em{font-style:italic;font-weight:400;}
+.dark-bg h2.section-title em{color:var(--gold-soft);}
+.light-bg h2.section-title em{color:var(--bordeaux);}
+
+h3.eyebrow{
+  font-family:'Crimson Pro',serif;
+  font-size:clamp(20px,2vw,26px);
+  font-style:italic;font-weight:400;
+  color:var(--gold);margin-bottom:1.5vh;
+}
+
+p.lead{
+  font-family:'Inter',sans-serif;
+  font-size:clamp(16px,1.55vw,21px);
+  line-height:1.65;font-weight:400;
+  max-width:62ch;color:inherit;
+}
+p.lead strong{font-weight:600;color:var(--gold);}
+.light-bg p.lead strong{color:var(--bordeaux);}
+
+blockquote.pull{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(22px,2.4vw,32px);
+  font-style:italic;font-weight:500;
+  line-height:1.35;letter-spacing:-.005em;
+  max-width:55ch;position:relative;padding-left:36px;
+}
+blockquote.pull::before{
+  content:"";position:absolute;left:0;top:6px;
+  width:3px;height:0;background:var(--gold);
+  transition:height 1s cubic-bezier(.2,.7,.3,1) .4s;
+}
+.slide.active blockquote.pull::before{height:calc(100% - 12px);}
+blockquote.pull cite{
+  display:block;margin-top:18px;
+  font-family:'Inter',sans-serif;font-style:normal;
+  font-size:13px;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gold);opacity:.85;
+}
+
+/* Letter reveal — Anim #4 */
+.letter-reveal{display:inline-block;overflow:hidden;}
+.letter-reveal .word{display:inline-block;overflow:hidden;margin-right:.25em;}
+.letter-reveal .char{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(60%) scale(.85);
+  transition:opacity .6s cubic-bezier(.2,.7,.3,1),
+             transform .8s cubic-bezier(.2,.9,.3,1);
+}
+.slide.active .letter-reveal .char{opacity:1;transform:translateY(0) scale(1);}
+
+/* Word rotation 3D — Anim #5 */
+.word-flip{display:inline-block;perspective:1000px;}
+.word-flip .word-3d{
+  display:inline-block;margin-right:.25em;
+  transform:rotateX(90deg);
+  opacity:0;
+  transition:transform .9s cubic-bezier(.34,1.2,.64,1),
+             opacity .6s ease;
+  transform-origin:center bottom;
+}
+.slide.active .word-flip .word-3d{transform:rotateX(0);opacity:1;}
+
+/* Text highlight wave — Anim #6 */
+.text-wave{
+  background:linear-gradient(90deg,transparent 0%,transparent 50%,rgba(201,165,87,.25) 50%,transparent 100%);
+  background-size:200% 100%;
+  background-position:200% 0;
+  transition:background-position 1.6s ease 1s;
+}
+.slide.active .text-wave{background-position:0 0;}
+
+/* ════════════════════════════════════════════════════════════
+   FUNDOS — gradientes animados + overlay
+   ════════════════════════════════════════════════════════════ */
+.bg-bordeaux .bg-overlay{background:linear-gradient(135deg,rgba(74,15,15,.92) 0%,rgba(123,30,30,.85) 100%);}
+.bg-charcoal .bg-overlay{background:linear-gradient(135deg,rgba(26,18,18,.92) 0%,rgba(42,38,36,.88) 100%);}
+.bg-night .bg-overlay{background:linear-gradient(180deg,rgba(14,11,9,.94) 0%,rgba(26,22,18,.92) 100%);}
+.bg-cream .bg-overlay{background:linear-gradient(135deg,rgba(245,239,230,.94) 0%,rgba(239,230,214,.92) 100%);}
+.bg-paper .bg-overlay{background:linear-gradient(180deg,rgba(251,248,241,.96) 0%,rgba(245,239,230,.94) 100%);}
+
+.bg-bordeaux,.bg-charcoal,.bg-night{color:var(--cream);}
+.bg-cream,.bg-paper{color:var(--ink);}
+
+.dark-bg{color:var(--cream);}
+.light-bg{color:var(--ink);}
+
+/* Gradiente respirando — Anim #17 */
+@keyframes gradientShift{
+  0%,100%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+}
+.bg-bordeaux .bg-overlay,.bg-charcoal .bg-overlay{
+  background-size:200% 200%;
+  animation:gradientShift 12s ease-in-out infinite;
+}
+
+/* ════════════════════════════════════════════════════════════
+   TEXTURAS / PADRÕES
+   ════════════════════════════════════════════════════════════ */
+.texture-grain::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.04) 1px,transparent 0);
+  background-size:24px 24px;opacity:.6;
+}
+.texture-paper::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background-image:
+    radial-gradient(circle at 25% 30%,rgba(123,30,30,.05) 0%,transparent 50%),
+    radial-gradient(circle at 75% 70%,rgba(201,165,87,.06) 0%,transparent 50%);
+}
+.texture-lines::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:repeating-linear-gradient(135deg,
+    transparent 0,transparent 80px,
+    rgba(201,165,87,.03) 80px,rgba(201,165,87,.03) 81px);
+}
+
+/* Ornamentos cantos */
+.ornament-corner-tl,.ornament-corner-br{
+  position:absolute;width:140px;height:140px;z-index:3;pointer-events:none;
+  opacity:0;
+  transition:opacity 1s ease .5s;
+}
+.slide.active .ornament-corner-tl,.slide.active .ornament-corner-br{opacity:.4;}
+.ornament-corner-tl{top:32px;left:32px;border-top:1px solid var(--gold);border-left:1px solid var(--gold);}
+.ornament-corner-br{bottom:32px;right:32px;border-bottom:1px solid var(--gold);border-right:1px solid var(--gold);}
+
+/* Linha dourada divisora — Anim #15 (SVG line drawing) */
+.gold-divider{
+  width:60px;height:2px;background:var(--gold);margin:2vh 0;
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 1.1s cubic-bezier(.2,.7,.3,1) .3s;
+}
+.slide.active .gold-divider{transform:scaleX(1);}
+.gold-divider.center{margin:2vh auto;}
+
+/* ════════════════════════════════════════════════════════════
+   ANIMAÇÕES BASE
+   ════════════════════════════════════════════════════════════ */
+.anim{opacity:0;transition:all .9s cubic-bezier(.2,.7,.3,1);}
+.slide.active .anim{opacity:1;}
+.anim.rise{transform:translateY(40px);}
+.slide.active .anim.rise{transform:translateY(0);}
+.anim.fade-up{transform:translateY(20px);}
+.slide.active .anim.fade-up{transform:translateY(0);}
+.anim.slide-left{transform:translateX(-50px);}
+.slide.active .anim.slide-left{transform:translateX(0);}
+.anim.slide-right{transform:translateX(50px);}
+.slide.active .anim.slide-right{transform:translateX(0);}
+.anim.reveal{clip-path:inset(0 100% 0 0);opacity:1;transition:clip-path 1.4s cubic-bezier(.7,0,.3,1);}
+.slide.active .anim.reveal{clip-path:inset(0 0 0 0);}
+.anim.zoom{transform:scale(.88);}
+.slide.active .anim.zoom{transform:scale(1);}
+.anim.flip-x{transform:perspective(800px) rotateX(60deg);transform-origin:bottom;}
+.slide.active .anim.flip-x{transform:perspective(800px) rotateX(0);}
+
+.d1{transition-delay:.15s;}.d2{transition-delay:.30s;}.d3{transition-delay:.45s;}
+.d4{transition-delay:.60s;}.d5{transition-delay:.75s;}.d6{transition-delay:.90s;}
+.d7{transition-delay:1.05s;}.d8{transition-delay:1.20s;}.d9{transition-delay:1.35s;}
+
+/* Pulse refinado / Glow breathing — Anim #28 */
+@keyframes softPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(201,165,87,.5);}
+  50%{box-shadow:0 0 0 18px rgba(201,165,87,0);}
+}
+.pulse-ring{animation:softPulse 3s ease-in-out infinite;}
+
+@keyframes glowBreathe{
+  0%,100%{box-shadow:0 0 20px rgba(201,165,87,.25);}
+  50%{box-shadow:0 0 50px rgba(201,165,87,.55);}
+}
+.glow-breathe{animation:glowBreathe 4s ease-in-out infinite;}
+
+/* Float */
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+.float{animation:float 5s ease-in-out infinite;}
+
+/* Rotação contínua sutil — Anim #16 */
+@keyframes slowRotate{
+  from{transform:rotate(0);}to{transform:rotate(360deg);}
+}
+.slow-rotate{animation:slowRotate 40s linear infinite;}
+
+/* Particle dust — Anim #3 */
+.dust-layer{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden;}
+.dust-particle{
+  position:absolute;width:3px;height:3px;border-radius:50%;
+  background:rgba(201,165,87,.5);
+  animation:dustFloat linear infinite;
+}
+@keyframes dustFloat{
+  0%{transform:translateY(110vh) translateX(0) rotate(0);opacity:0;}
+  10%{opacity:1;}
+  90%{opacity:.6;}
+  100%{transform:translateY(-20vh) translateX(30px) rotate(360deg);opacity:0;}
+}
+
+/* ════════════════════════════════════════════════════════════
+   IMAGENS — frames editoriais
+   ════════════════════════════════════════════════════════════ */
+.image-frame{
+  position:relative;overflow:hidden;
+  border-radius:2px;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+.image-frame img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  filter:saturate(.6) contrast(1.05) brightness(.85) blur(20px);
+  transform:scale(1.15);
+  transition:filter 1.6s cubic-bezier(.4,0,.2,1),
+             transform 2s cubic-bezier(.4,0,.2,1);
+}
+.slide.active .image-frame img{
+  filter:saturate(.85) contrast(1.05) brightness(1) blur(0);
+  transform:scale(1);
+}
+.image-frame.duotone img{filter:grayscale(.45) contrast(1.12) sepia(.28) brightness(.85) blur(20px);}
+.slide.active .image-frame.duotone img{filter:grayscale(.45) contrast(1.12) sepia(.28) brightness(1) blur(0);}
+
+.image-frame::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(26,18,18,0) 50%,rgba(26,18,18,.6) 100%);
+  pointer-events:none;
+}
+.image-frame.gold-border{border:1px solid rgba(201,165,87,.3);}
+.image-frame.gold-border::before{
+  content:"";position:absolute;top:-1px;left:-1px;width:24px;height:24px;
+  border-top:2px solid var(--gold);border-left:2px solid var(--gold);z-index:3;
+  opacity:0;transition:opacity 1s ease 1.2s;
+}
+.slide.active .image-frame.gold-border::before{opacity:1;}
+
+/* Imagem com parallax interno suave — Anim #12 */
+.image-frame.parallax img{animation:parallaxShift 14s ease-in-out infinite alternate;}
+@keyframes parallaxShift{
+  0%{transform:scale(1) translateY(0);}
+  100%{transform:scale(1.04) translateY(-15px);}
+}
+
+/* Image overlay sweep — Anim #14 */
+.image-frame.sweep::after{
+  background:linear-gradient(180deg,rgba(26,18,18,0) 50%,rgba(26,18,18,.6) 100%),
+             linear-gradient(120deg,transparent 30%,rgba(201,165,87,.25) 50%,transparent 70%);
+  background-size:100% 100%,300% 100%;
+  background-position:0 0,-200% 0;
+  transition:background-position 0s;
+}
+.slide.active .image-frame.sweep::after{
+  background-position:0 0,200% 0;
+  transition:background-position 1.6s cubic-bezier(.4,0,.2,1) .6s;
+}
+
+/* Corner clip reveal — Anim #13 */
+.image-frame.clip-reveal{
+  clip-path:polygon(0 0,0 0,0 0,0 0);
+  transition:clip-path 1.4s cubic-bezier(.7,0,.3,1) .4s;
+}
+.slide.active .image-frame.clip-reveal{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);}
+
+/* ════════════════════════════════════════════════════════════
+   LAYOUTS
+   ════════════════════════════════════════════════════════════ */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;width:100%;}
+.two-col.lean-left{grid-template-columns:1.3fr 1fr;}
+.two-col.lean-right{grid-template-columns:1fr 1.3fr;}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5vw;width:100%;}
+.center-stack{text-align:center;max-width:900px;margin:0 auto;}
+
+/* ════════════════════════════════════════════════════════════
+   CAPA — elementos especiais
+   ════════════════════════════════════════════════════════════ */
+.cover-grid{display:grid;grid-template-columns:1.4fr 1fr;width:100%;height:100%;align-items:center;gap:6vw;}
+.cover-image-wrap{position:relative;height:75vh;width:100%;}
+.cover-image-wrap .image-frame{position:absolute;inset:0;}
+
+.cover-meta{
+  position:absolute;bottom:-30px;left:-30px;
+  background:var(--gold);color:var(--charcoal);
+  padding:18px 24px;
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;
+  z-index:4;box-shadow:0 12px 30px rgba(0,0,0,.5);
+  max-width:280px;line-height:1.4;
+  transform:translateY(30px);opacity:0;
+  transition:all .9s cubic-bezier(.34,1.2,.64,1) 1s;
+}
+.slide.active .cover-meta{transform:translateY(0);opacity:1;}
+
+.cover-seal{
+  position:absolute;top:-20px;right:-20px;
+  width:130px;height:130px;border-radius:50%;
+  background:var(--bordeaux);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  border:2px solid var(--gold);
+  font-family:'Playfair Display',serif;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-align:center;
+  z-index:4;line-height:1.3;padding:14px;
+  box-shadow:0 8px 24px rgba(0,0,0,.5);
+  animation:slowRotate 60s linear infinite reverse;
+}
+.cover-seal-inner{animation:slowRotate 60s linear infinite;}
+
+/* ════════════════════════════════════════════════════════════
+   ESCALA DE GRAVIDADE (Slide 5)
+   ════════════════════════════════════════════════════════════ */
+.gravity-scale{display:flex;flex-direction:column;gap:18px;margin-top:3vh;}
+.gravity-row{
+  display:grid;grid-template-columns:130px 1fr auto;
+  align-items:center;gap:24px;padding:24px 28px;
+  background:rgba(255,255,255,.5);
+  border-left:5px solid currentColor;border-radius:2px;
+  position:relative;overflow:hidden;
+  opacity:0;transform:translateX(-30px) scaleY(.7);
+  transition:opacity .8s ease,transform 1s cubic-bezier(.34,1.2,.64,1);
+}
+.gravity-row::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,currentColor 0%,transparent 100%);
+  opacity:.12;
+  transform:translateX(-100%);
+  transition:transform 1.4s cubic-bezier(.4,0,.2,1) .4s;
+}
+.slide.active .gravity-row{opacity:1;transform:translateX(0) scaleY(1);}
+.slide.active .gravity-row::before{transform:translateX(0);}
+.slide.active .gravity-row:nth-child(1){transition-delay:.4s;}
+.slide.active .gravity-row:nth-child(2){transition-delay:.65s;}
+.slide.active .gravity-row:nth-child(3){transition-delay:.9s;}
+.gravity-row.low{color:#5C7A3E;background:rgba(180,200,150,.25);}
+.gravity-row.mid{color:#A8741A;background:rgba(220,180,120,.25);}
+.gravity-row.high{color:var(--bordeaux);background:rgba(180,80,80,.18);}
+.slide.active .gravity-row.high{animation:glowBreathe 3s ease-in-out infinite 1.8s;}
+.gravity-label{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;font-style:italic;}
+.gravity-desc{font-size:16px;color:var(--ink);line-height:1.4;position:relative;z-index:1;}
+.gravity-num{font-family:'Playfair Display',serif;font-size:32px;color:currentColor;}
+.slide.active .gravity-row .gravity-num{animation:dotPulse 1.5s ease-in-out 1.5s 3;}
+@keyframes dotPulse{
+  0%,100%{opacity:1;transform:scale(1);}
+  50%{opacity:.5;transform:scale(1.2);}
+}
+
+/* ════════════════════════════════════════════════════════════
+   MEDIDAS — escada (Slide 6)
+   ════════════════════════════════════════════════════════════ */
+.measures-stack{display:flex;flex-direction:column;gap:10px;margin-top:3vh;}
+.measure-item{
+  display:grid;grid-template-columns:60px 1fr auto;gap:20px;align-items:center;
+  padding:18px 26px;background:#fff;border-radius:2px;
+  box-shadow:0 4px 20px rgba(0,0,0,.06);
+  position:relative;overflow:hidden;
+  opacity:0;transform:translateY(20px);
+  transition:opacity .7s ease,transform .7s cubic-bezier(.34,1.2,.64,1),
+             box-shadow .4s ease;
+}
+.measure-item::before{
+  content:"";position:absolute;left:0;top:0;width:4px;height:0;
+  background:var(--gold);
+  transition:height .8s cubic-bezier(.4,0,.2,1) .3s;
+}
+.measure-item:hover{box-shadow:0 12px 32px rgba(0,0,0,.12);transform:translateY(-3px);}
+.slide.active .measure-item{opacity:1;transform:translateY(0);}
+.slide.active .measure-item::before{height:100%;}
+.slide.active .measure-item:nth-child(1){transition-delay:.4s;}
+.slide.active .measure-item:nth-child(2){transition-delay:.55s;}
+.slide.active .measure-item:nth-child(3){transition-delay:.7s;}
+.slide.active .measure-item:nth-child(4){transition-delay:.85s;}
+.slide.active .measure-item:nth-child(5){transition-delay:1.0s;}
+.measure-item:last-child{background:#FBF5F5;}
+.measure-item:last-child::before{background:var(--bordeaux);}
+.slide.active .measure-item:last-child{animation:glowBreathe 3.5s ease-in-out infinite 2s;}
+.measure-num{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;font-style:italic;color:var(--gold);transition:transform .4s ease;}
+.measure-item:hover .measure-num{transform:scale(1.15);}
+.measure-item:last-child .measure-num{color:var(--bordeaux);}
+.measure-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--ink);}
+.measure-sub{font-size:14px;color:var(--muted);margin-top:2px;}
+.measure-tag{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:600;}
+
+/* ════════════════════════════════════════════════════════════
+   CASE FRAMES / CARDS
+   ════════════════════════════════════════════════════════════ */
+.case-frame{
+  background:rgba(245,239,230,.05);
+  border:1px solid rgba(201,165,87,.2);border-radius:2px;
+  padding:32px 36px;position:relative;
+  transition:background .4s ease,border-color .4s ease;
+}
+.case-frame:hover{background:rgba(245,239,230,.08);border-color:rgba(201,165,87,.35);}
+.case-frame::before,.case-frame::after{
+  content:"";position:absolute;width:0;height:0;
+  transition:width .6s cubic-bezier(.4,0,.2,1) .5s,height .6s cubic-bezier(.4,0,.2,1) .7s;
+}
+.case-frame::before{top:-1px;left:-1px;border-top:2px solid var(--gold);border-left:2px solid var(--gold);}
+.case-frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--gold);border-right:2px solid var(--gold);}
+.slide.active .case-frame::before{width:24px;height:24px;}
+.slide.active .case-frame::after{width:24px;height:24px;}
+
+.case-tag{
+  display:inline-block;font-family:'Playfair Display',serif;
+  font-style:italic;font-size:13px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--gold);padding-bottom:8px;border-bottom:1px solid var(--gold);
+  margin-bottom:18px;
+}
+
+.fact-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(201,165,87,.15);
+  padding:24px 26px;border-radius:2px;
+  backdrop-filter:blur(6px);
+  position:relative;overflow:hidden;
+  transition:background .4s ease,transform .4s ease;
+}
+.fact-card:hover{background:rgba(255,255,255,.08);transform:translateY(-4px);}
+.fact-card::before{
+  content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(120deg,transparent 30%,rgba(201,165,87,.15) 50%,transparent 70%);
+  transition:left 0s;
+}
+.slide.active .fact-card::before{left:200%;transition:left 1.8s cubic-bezier(.4,0,.2,1) 1s;}
+.fact-card-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:10px;}
+.fact-card-content{font-size:15px;line-height:1.55;}
+
+/* ════════════════════════════════════════════════════════════
+   STAT BIG (números grandes)
+   ════════════════════════════════════════════════════════════ */
+.stat-big{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(60px,7vw,108px);
+  font-weight:700;line-height:1;color:var(--gold);
+  letter-spacing:-.03em;
+  position:relative;
+}
+.stat-big.glow-num{filter:drop-shadow(0 0 20px rgba(201,165,87,.4));}
+.stat-label{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);opacity:.7;margin-top:8px;font-weight:600;}
+
+/* Odometer counter (JS injeta dígitos) */
+.odometer{display:inline-flex;overflow:hidden;}
+.odometer-digit{display:inline-block;}
+
+/* ════════════════════════════════════════════════════════════
+   REDE DE FATORES (Slide 4)
+   ════════════════════════════════════════════════════════════ */
+.network-svg{width:100%;max-width:560px;height:auto;}
+.network-svg .net-line{
+  stroke-dasharray:600;stroke-dashoffset:600;
+  transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.3,1);
+}
+.slide.active .network-svg .net-line{stroke-dashoffset:0;}
+.slide.active .network-svg .net-line.l1{transition-delay:.5s;}
+.slide.active .network-svg .net-line.l2{transition-delay:.65s;}
+.slide.active .network-svg .net-line.l3{transition-delay:.8s;}
+.slide.active .network-svg .net-line.l4{transition-delay:.95s;}
+.slide.active .network-svg .net-line.l5{transition-delay:1.1s;}
+.slide.active .network-svg .net-line.l6{transition-delay:1.25s;}
+.network-svg .node-circle{
+  opacity:0;transform-origin:center;transform:scale(.2) rotate(-180deg);
+  transition:transform .9s cubic-bezier(.34,1.56,.64,1),opacity .7s ease;
+}
+.slide.active .network-svg .node-circle{opacity:1;transform:scale(1) rotate(0);}
+.slide.active .network-svg .node-circle.center{transition-delay:.3s;}
+.slide.active .network-svg .node-circle.n1{transition-delay:1.2s;}
+.slide.active .network-svg .node-circle.n2{transition-delay:1.35s;}
+.slide.active .network-svg .node-circle.n3{transition-delay:1.5s;}
+.slide.active .network-svg .node-circle.n4{transition-delay:1.65s;}
+.slide.active .network-svg .node-circle.n5{transition-delay:1.8s;}
+.slide.active .network-svg .node-circle.n6{transition-delay:1.95s;}
+.network-svg text{opacity:0;transition:opacity .5s ease;}
+.slide.active .network-svg text.center-text{opacity:1;transition-delay:.6s;}
+.slide.active .network-svg text.t1{opacity:1;transition-delay:1.4s;}
+.slide.active .network-svg text.t2{opacity:1;transition-delay:1.55s;}
+.slide.active .network-svg text.t3{opacity:1;transition-delay:1.7s;}
+.slide.active .network-svg text.t4{opacity:1;transition-delay:1.85s;}
+.slide.active .network-svg text.t5{opacity:1;transition-delay:2.0s;}
+.slide.active .network-svg text.t6{opacity:1;transition-delay:2.15s;}
+
+/* Pulse central da rede */
+.network-svg .center-glow{
+  animation:centerPulse 3.5s ease-in-out infinite 2.2s;
+  transform-origin:center;transform-box:fill-box;
+}
+@keyframes centerPulse{
+  0%,100%{opacity:.3;r:90;}
+  50%{opacity:.6;r:105;}
+}
+
+/* ════════════════════════════════════════════════════════════
+   BALANÇA REALISTA (Slide 11) — imagem real animada
+   ════════════════════════════════════════════════════════════ */
+.scale-wrap{
+  position:relative;width:280px;height:300px;margin:2vh auto;
+  display:flex;align-items:center;justify-content:center;
+}
+.scale-wrap::before{
+  content:"";position:absolute;inset:-20px;
+  background:radial-gradient(circle,rgba(201,165,87,.18) 0%,transparent 65%);
+  z-index:0;
+  animation:scaleGlow 4s ease-in-out infinite;
+}
+@keyframes scaleGlow{
+  0%,100%{opacity:.5;transform:scale(1);}
+  50%{opacity:1;transform:scale(1.08);}
+}
+.scale-img{
+  position:relative;z-index:1;width:100%;height:auto;
+  filter:drop-shadow(0 12px 18px rgba(0,0,0,.35));
+  opacity:0;
+  transform:scale(.85) translateY(20px);
+  transition:opacity 1s ease .4s,transform 1.2s cubic-bezier(.34,1.2,.64,1) .4s;
+  transform-origin:50% 18%;
+}
+.slide.active .scale-img{
+  opacity:1;
+  transform:scale(1) translateY(0);
+  animation:scaleSwing 6s cubic-bezier(.4,0,.6,1) infinite 2s;
+}
+@keyframes scaleSwing{
+  0%{transform:rotate(0deg);}
+  15%{transform:rotate(-4deg);}
+  35%{transform:rotate(3deg);}
+  55%{transform:rotate(-1.5deg);}
+  75%{transform:rotate(.6deg);}
+  100%{transform:rotate(0deg);}
+}
+
+/* ════════════════════════════════════════════════════════════
+   DEBATE (Slide 11) — cards laterais
+   ════════════════════════════════════════════════════════════ */
+.debate-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:40px;align-items:stretch;margin-top:3vh;}
+.debate-side{
+  background:#fff;padding:32px;border-radius:2px;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+  border-top:4px solid currentColor;position:relative;
+  transition:transform .4s ease,box-shadow .4s ease;
+}
+.debate-side:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.12);}
+.debate-side.pro{color:var(--bordeaux);}
+.debate-side.con{color:#3E5C3E;}
+.debate-side h4{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:currentColor;margin-bottom:14px;}
+.debate-side p{color:var(--ink);font-size:15px;line-height:1.55;}
+.debate-side p + p{margin-top:10px;}
+
+/* ════════════════════════════════════════════════════════════
+   GRID SOLUÇÕES (Slide 12)
+   ════════════════════════════════════════════════════════════ */
+.solution-card{
+  border-top:2px solid var(--gold);padding-top:24px;
+  position:relative;overflow:hidden;
+  transition:transform .4s ease;
+}
+.solution-card:hover{transform:translateY(-6px);}
+.solution-card::before{
+  content:"";position:absolute;top:-2px;left:0;width:0;height:2px;
+  background:var(--gold-bright);
+  transition:width 1s cubic-bezier(.4,0,.2,1) .5s;
+  box-shadow:0 0 12px var(--gold);
+}
+.slide.active .solution-card::before{width:100%;}
+.solution-num{font-family:'Playfair Display',serif;font-style:italic;font-size:54px;color:var(--gold);line-height:1;}
+
+/* ════════════════════════════════════════════════════════════
+   PATH FINAL (Slide 13)
+   ════════════════════════════════════════════════════════════ */
+.path-line{position:relative;display:flex;align-items:center;justify-content:center;gap:0;margin:5vh auto;max-width:900px;}
+.path-node{
+  width:90px;height:90px;border-radius:50%;
+  background:rgba(201,165,87,.12);border:1.5px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  color:var(--gold);font-family:'Playfair Display',serif;font-size:14px;font-weight:600;font-style:italic;
+  position:relative;z-index:2;flex-shrink:0;
+  opacity:0;transform:scale(.2) rotate(-180deg);
+  transition:opacity .7s ease,transform .9s cubic-bezier(.34,1.56,.64,1);
+}
+.slide.active .path-node{opacity:1;transform:scale(1) rotate(0);}
+.slide.active .path-node:nth-child(1){transition-delay:.5s;}
+.slide.active .path-node:nth-child(3){transition-delay:.85s;}
+.slide.active .path-node:nth-child(5){transition-delay:1.2s;}
+.slide.active .path-node:nth-child(7){transition-delay:1.55s;}
+.path-node.final{background:var(--gold);color:var(--bordeaux-deep);border-color:var(--gold);font-weight:700;}
+.slide.active .path-node.final{animation:glowBreathe 3s ease-in-out infinite 2.5s;}
+.path-arrow{
+  flex:1;height:1px;background:var(--gold);
+  position:relative;opacity:0;max-width:120px;
+  transform:scaleX(0);transform-origin:left;
+  transition:opacity .4s ease,transform .8s cubic-bezier(.4,0,.2,1);
+}
+.slide.active .path-arrow{opacity:.5;transform:scaleX(1);}
+.slide.active .path-arrow:nth-child(2){transition-delay:1.0s;}
+.slide.active .path-arrow:nth-child(4){transition-delay:1.35s;}
+.slide.active .path-arrow:nth-child(6){transition-delay:1.7s;}
+
+/* ════════════════════════════════════════════════════════════
+   CONTROLES + PROGRESSO
+   ════════════════════════════════════════════════════════════ */
+.controls{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:20px;
+  background:rgba(26,18,18,.92);backdrop-filter:blur(12px);
+  padding:10px 22px;z-index:100;color:var(--cream);
+  border:1px solid rgba(201,165,87,.25);
+}
+.controls button{
+  background:transparent;border:1px solid rgba(201,165,87,.4);
+  color:var(--gold);width:36px;height:36px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .25s ease;font-family:inherit;
+}
+.controls button:hover{background:var(--gold);color:var(--charcoal);border-color:var(--gold);transform:scale(1.08);}
+.controls button:active{transform:scale(.92);}
+.counter{font-family:'Playfair Display',serif;font-size:14px;font-style:italic;min-width:80px;text-align:center;color:var(--cream);}
+.counter strong{color:var(--gold);font-weight:600;font-style:normal;}
+
+.progress-bar{
+  position:fixed;top:0;left:0;height:2px;background:var(--gold);
+  z-index:101;transition:width .9s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 0 14px rgba(201,165,87,.7);
+}
+
+.hint{
+  position:fixed;top:20px;right:24px;
+  font-family:'Inter',sans-serif;font-size:10px;
+  color:rgba(245,239,230,.4);letter-spacing:.15em;
+  z-index:100;text-transform:uppercase;font-weight:500;
+}
+
+.slide-number{
+  position:absolute;top:32px;left:32px;
+  font-family:'Playfair Display',serif;font-style:italic;font-size:14px;
+  color:var(--gold);opacity:.7;letter-spacing:.1em;z-index:5;
+}
+.slide-pretitle{
+  position:absolute;bottom:32px;right:32px;
+  font-family:'Inter',sans-serif;font-size:10px;
+  letter-spacing:.25em;text-transform:uppercase;font-weight:500;
+  color:var(--gold);opacity:.5;z-index:5;
+}
+
+/* Responsivo */
+@media (max-width:980px){
+  .two-col,.two-col.lean-left,.two-col.lean-right,.three-col{grid-template-columns:1fr;gap:4vh;}
+  .cover-grid{grid-template-columns:1fr;}
+  .cover-image-wrap{height:35vh;}
+  .debate-grid{grid-template-columns:1fr;gap:20px;}
+  .scale-wrap{display:none;}
+  .slide-inner{padding:8vh 5vw;}
+}
+
+/* ════════════════════════════════════════════════════════════
+   CURSOR MAGNÉTICO & 3D TILT
+   ════════════════════════════════════════════════════════════ */
+@media (pointer: fine) {
+  body { cursor: none; }
+  .cursor-dot, .cursor-outline {
+    position: fixed; top: 0; left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%; z-index: 9999; pointer-events: none;
+  }
+  .cursor-dot {
+    width: 6px; height: 6px; background: var(--gold);
+    transition: transform 0.2s ease-out;
+  }
+  .cursor-outline {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,165,87, .6);
+    transition: width 0.3s cubic-bezier(.2,.7,.3,1), height 0.3s cubic-bezier(.2,.7,.3,1), background 0.3s ease;
+  }
+  .cursor-outline.expand {
+    width: 56px; height: 56px;
+    background: rgba(201,165,87, .15); border-color: var(--gold-bright);
+  }
+  .cursor-dot.expand { transform: translate(-50%, -50%) scale(0.5); }
+  
+  /* Garantir que os cards tenham transição suave de volta do 3D */
+  .fact-card, .case-frame, .measure-item, .solution-card {
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.4s ease, box-shadow 0.4s ease;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   CINEMATIC FOCUS & HIGHLIGHT & GLASS WIPE
+   ════════════════════════════════════════════════════════════ */
+.focus-dim {
+  filter: blur(5px) opacity(0.3);
+  transition: filter 0.5s ease, opacity 0.5s ease !important;
+}
+.focus-target {
+  transform: scale(1.03) !important;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4), 0 0 20px rgba(201,165,87,0.2) !important;
+  z-index: 50;
+  position: relative;
+  transition: transform 0.4s ease, box-shadow 0.4s ease !important;
+}
+
+::selection {
+  background: rgba(201,165,87, 0.4);
+  color: inherit;
+}
+
+mark.custom-highlight {
+  background: transparent; color: inherit; position: relative;
+}
+mark.custom-highlight::before {
+  content: ""; position: absolute; top: 10%; left: -2px; right: -2px; bottom: 10%;
+  background: rgba(201,165,87, 0.35); z-index: -1;
+  transform-origin: left;
+  animation: highlightSweep 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@keyframes highlightSweep {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+.glass-wipe {
+  position: fixed; top: 0; left: -100%; width: 100vw; height: 100vh;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.05) 40%, rgba(201,165,87,0.15) 50%, rgba(255,255,255,0.05) 60%, transparent 100%);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  z-index: 90; pointer-events: none; transition: left 0s;
+}
+.glass-wipe.wiping {
+  left: 100%; transition: left 1.2s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+/* ════════════════════════════════════════════════════════════
+   ATUALIZAÇÕES (SLIDES 5, 6, 12)
+   ════════════════════════════════════════════════════════════ */
+/* EQUALIZADOR SLIDE 5 */
+.gravity-equalizer { display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 900px; margin-top: 4vh; }
+.eq-track {
+  position: relative; width: 100%; background: rgba(0,0,0,0.05); border-radius: 4px; overflow: hidden;
+  height: 80px; display: flex; align-items: center; border: 1px solid rgba(201,165,87,0.2);
+}
+.eq-fill {
+  position: absolute; left: 0; top: 0; height: 100%; transform-origin: left; transform: scaleX(0); z-index: 1;
+  transition: transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.eq-fill.low { background: linear-gradient(90deg, rgba(140,165,120,0.1), rgba(140,165,120,0.5)); transition-delay: 0.2s; }
+.eq-fill.mid { background: linear-gradient(90deg, rgba(201,165,87,0.1), rgba(201,165,87,0.5)); transition-delay: 0.4s; }
+.eq-fill.high { background: linear-gradient(90deg, rgba(123,30,30,0.1), rgba(123,30,30,0.6)); transition-delay: 0.6s; animation: pulse-danger 3s infinite alternate; }
+.slide.active .eq-fill { transform: scaleX(1); }
+.eq-content { position: relative; z-index: 2; display: flex; align-items: center; width: 100%; padding: 0 30px; gap: 40px; }
+@keyframes pulse-danger { 0% { opacity: 0.8; } 100% { opacity: 1; box-shadow: inset 0 0 20px rgba(123,30,30,0.5); } }
+
+/* ESCADA SLIDE 6 */
+.measures-stairs { display: flex; flex-direction: column; gap: 15px; margin-top: 4vh; }
+.measures-stairs .measure-item { transition: all 0.4s ease; transform: translateX(var(--stair-x, 0)); }
+.measures-stairs .measure-item:nth-child(1) { --stair-x: 0%; }
+.measures-stairs .measure-item:nth-child(2) { --stair-x: 4%; }
+.measures-stairs .measure-item:nth-child(3) { --stair-x: 8%; }
+.measures-stairs .measure-item:nth-child(4) { --stair-x: 12%; }
+.measures-stairs .measure-item:nth-child(5) { --stair-x: 16%; }
+.measures-stairs:hover .measure-item { opacity: 0.4; filter: blur(3px); }
+.measures-stairs .measure-item:hover {
+  opacity: 1 !important; filter: blur(0) !important; 
+  transform: translateX(var(--stair-x)) scale(1.03) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15); z-index: 10;
+}
+
+/* GLASSMORPHISM SLIDE 12 */
+.solution-card {
+  position: relative;
+  background: rgba(20, 20, 20, 0.4) !important;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(201,165,87, 0.2); border-radius: 8px; padding: 30px; overflow: hidden;
+}
+.solution-card::before {
+  content: ""; position: absolute; inset: 0px; border-radius: 8px;
+  background: radial-gradient(circle 250px at var(--mouse-x, -200px) var(--mouse-y, -200px), rgba(201,165,87,0.8), transparent 40%);
+  z-index: -1; pointer-events: none;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  padding: 1px;
+}
+
+/* ════════════════════════════════════════════════════════════
+   LUXURY FEATURES & TIMELINE ENHANCEMENTS
+   ════════════════════════════════════════════════════════════ */
+/* Timeline Morphing & Liquid Fill */
+.path-line { transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.path-node {
+  border-radius: 4px; /* Ato starts square */
+  transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.slide.active .path-node:nth-child(3) { border-radius: 20px; }
+.slide.active .path-node:nth-child(5) { border-radius: 35px; }
+.slide.active .path-node.final { border-radius: 50%; box-shadow: 0 0 30px rgba(201,165,87,0.4); }
+
+.path-arrow {
+  height: 4px; background: rgba(201,165,87, 0.1);
+  overflow: hidden; border-radius: 2px;
+  transition: transform 0.2s ease;
+}
+.path-arrow:hover { transform: scaleY(3); background: rgba(201,165,87, 0.3); }
+.path-arrow::after {
+  content: ""; position: absolute; top: 0; left: 0; height: 100%; width: 100%;
+  background: var(--gold-bright); box-shadow: 0 0 10px var(--gold);
+  transform: translateX(-100%); transition: transform 1.2s ease-in-out;
+}
+.slide.active .path-arrow::after { transform: translateX(0); }
+.slide.active .path-arrow:nth-child(2)::after { transition-delay: 1.0s; }
+.slide.active .path-arrow:nth-child(4)::after { transition-delay: 1.5s; }
+.slide.active .path-arrow:nth-child(6)::after { transition-delay: 2.0s; }
+
+/* Constellation Nav */
+.constellation-nav {
+  position: fixed; right: 2.5vw; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 18px; z-index: 101;
+}
+.const-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(201,165,87, 0.3); cursor: pointer; transition: all 0.4s ease;
+  position: relative;
+}
+.const-dot::before {
+  content: ""; position: absolute; left: 3px; top: 6px; width: 1px; height: 18px;
+  background: rgba(201,165,87, 0.15);
+}
+.const-dot:last-child::before { display: none; }
+.const-dot.active {
+  background: var(--gold-bright); box-shadow: 0 0 15px var(--gold); transform: scale(1.6);
+}
+
+/* Origami Fold Override */
+.fact-card.anim, .solution-card.anim {
+  transform: perspective(1200px) rotateX(70deg) translateY(40px) !important;
+  transform-origin: top !important; opacity: 0 !important;
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.8s ease !important;
+}
+.slide.active .fact-card.anim, .slide.active .solution-card.anim {
+  transform: perspective(1200px) rotateX(0deg) translateY(0) !important; opacity: 1 !important;
+}
+
+/* Spotlight Overlay */
+.bg-overlay { --mouse-x: 50%; --mouse-y: 50%; }
+.slide.dark-bg .bg-overlay::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle 500px at var(--mouse-x) var(--mouse-y), rgba(201,165,87,0.15), transparent 70%);
+  pointer-events: none; mix-blend-mode: screen; z-index: 2;
+}
+
+/* Dark Mode Luxury */
+body.luxury-dark .light-bg { background: var(--charcoal) !important; color: var(--gold-soft) !important; }
+body.luxury-dark .light-bg .bg-image { filter: brightness(0.2) saturate(0.2) sepia(0.8) !important; }
+body.luxury-dark .light-bg .bg-overlay { background: linear-gradient(135deg, rgba(26,18,18,0.96) 0%, rgba(42,38,36,0.94) 100%) !important; }
+body.luxury-dark .light-bg .measure-item, body.luxury-dark .light-bg .debate-side, body.luxury-dark .light-bg div[style*="background:#fff"] {
+  background: rgba(255,255,255,0.05) !important; color: var(--cream) !important;
+}
+body.luxury-dark .light-bg .measure-item:last-child { background: rgba(123,30,30,0.2) !important; }
+body.luxury-dark .light-bg h2.section-title, body.luxury-dark .light-bg h3, body.luxury-dark .light-bg p { color: var(--cream) !important; }
+body.luxury-dark .light-bg .measure-title { color: var(--gold-bright) !important; }
+
+/* Glitch/Decrypt Title */
+.decrypt { font-family: monospace; letter-spacing: 0.1em; }
+
+/* ════════════════════════════════════════════════════════════
+   MODO ESTUDO / IMPRESSÃO (PDF)
+   ════════════════════════════════════════════════════════════ */
+@media print, screen {
+  html, body { 
+    height: auto !important; 
+    overflow: visible !important; 
+    background: white !important; 
+    color: black !important; 
+    cursor: auto !important; 
+    user-select: auto !important;
+  }
+  .deck { 
+    position: relative !important; 
+    overflow: visible !important; 
+    height: auto !important; 
+    width: auto !important;
+    display: block !important; 
+  }
+  .slide { 
+    position: relative !important; 
+    inset: auto !important;
+    opacity: 1 !important; 
+    visibility: visible !important; 
+    height: auto !important; 
+    min-height: 100vh !important; 
+    width: 100% !important;
+    transform: none !important; 
+    page-break-after: always !important; 
+    break-after: page !important;
+    display: block !important; 
+    padding: 80px 50px !important; 
+    background: white !important; 
+    pointer-events: auto !important;
+    border-bottom: 1px solid #eee !important;
+  }
+  .slide-inner { 
+    transform: none !important; 
+    position: relative !important; 
+    top: 0 !important; 
+    left: 0 !important; 
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important; 
+    padding: 0 !important; 
+    display: block !important;
+  }
+  .anim, .anim.fade-up, .anim.rise, .anim.slide-left, .anim.slide-right, .anim.zoom, .anim.ink-draw {
+    opacity: 1 !important; transform: none !important; clip-path: none !important; animation: none !important; transition: none !important;
+  }
+  .bg-image, .bg-overlay, .constellation-nav, .progress-bar, .hint, .cursor-dot, .cursor-outline, .controls, .slide-pretitle, .glass-wipe { display: none !important; }
+  * { text-shadow: none !important; box-shadow: none !important; border-color: #ccc !important; filter: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  h1, h2, h3, h4, .section-title, .kicker, .slide-number, blockquote, p, div, span, cite, em, strong { color: black !important; }
+  .fact-card, .solution-card, .case-frame, .measure-item, .gravity-equalizer, .debate-side { 
+    background: #fdfdfd !important; 
+    border: 1px solid #eee !important; 
+    transform: none !important; 
+    opacity: 1 !important; 
+    filter: none !important; 
+    color: black !important; 
+    pointer-events: none !important; 
+    margin-bottom: 20px !important;
+  }
+  .eq-fill { transform: scaleX(1) !important; background: #eee !important; }
+  .network-svg { max-width: 100% !important; height: auto !important; }
+  .network-svg * { stroke: black !important; fill: white !important; }
+  .network-svg text { fill: black !important; opacity: 1 !important; }
+  img { filter: grayscale(100%) brightness(1.2) !important; transform: none !important; animation: none !important; opacity: 1 !important; max-width: 100% !important; }
+  .gold-divider { background: black !important; height: 1px !important; width: 100px !important; }
+  .path-node { opacity: 1 !important; transform: scale(1) rotate(0) !important; color: black !important; background: white !important; }
+  .path-arrow { opacity: 1 !important; transform: scaleX(1) !important; background: black !important; }
+  .path-arrow::after { display: none !important; }
+  .focus-dim, .focus-target { filter: none !important; opacity: 1 !important; transform: none !important; box-shadow: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress" style="opacity:0.2;"></div>
+<div class="constellation-nav" id="const-nav"></div>
+<div class="hint">← → para navegar</div>
+
+<div class="deck" id="deck">
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 1 — CAPA
+     ════════════════════════════════════════════════════════════ -->
+<section class="slide bg-charcoal dark-bg texture-grain" data-slide="1" data-dust="16">
+  <div class="bg-image" style="background-image:url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=1920&q=85');"></div>
+  <div class="bg-overlay"></div>
+  <div class="slide-inner">
+    <div class="cover-grid">
+      <div>
+        <div class="kicker anim fade-up">Estudo Acadêmico  ·  Direito + Psicologia</div>
+        <h1 class="display anim rise d1">
+          <span class="letter-reveal">Adolescentes e</span><br>
+          <em><span class="letter-reveal">atos infracionais</span></em>
+        </h1>
+        <div class="gold-divider"></div>
+        <p class="lead anim fade-up d3" style="font-size:clamp(18px,1.8vw,24px);opacity:.85;margin-top:1vh;font-family:'Cormorant Garamond',serif;font-style:italic;">
+          Responsabilização, proteção e desenvolvimento — quando a lei e a clínica olham para o mesmo sujeito.
+        </p>
+        <div class="anim fade-up d5" style="margin-top:6vh;display:flex;gap:30px;align-items:center;">
+          <div>
+            <div style="font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:6px;">Apresentação</div>
+            <div style="font-family:'Playfair Display',serif;font-size:18px;font-style:italic;">13 capítulos · ~30 minutos</div>
+          </div>
+          <div style="width:1px;height:40px;background:var(--gold);opacity:.4;"></div>
+          <div>
+            <div style="font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:6px;">Fundamentação</div>
+            <div style="font-family:'Playfair Display',serif;font-size:18px;font-style:italic;">ECA · SINASE · Steinberg</div>
+          </div>
+        </div>
+      </div>
+      <div class="cover-image-wrap anim zoom d2">
+        <div class="image-frame gold-border duotone sweep">
+          <img src="https://images.unsplash.com/photo-1589994965851-a8f479c573a9?w=900&q=85" alt="Estátua da justiça segurando balança"/>
+        </div>
+        <div class="cover-seal float">
+          <div class="cover-seal-inner">
+            Lei 8.069<br>
+            <span style="font-size:24px;font-style:italic;display:block;margin:4px 0;">ECA</span>
+            1990
+          </div>
+        </div>
+        <div class="cover-meta">
+          "A lei nomeia o ato.<br>A psicologia escuta o sujeito."
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-pretitle">I  ·  Abertura</div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 2 — PROBLEMA CENTRAL
+     ════════════════════════════════════════════════════════════ -->
+<section class="slide bg-charcoal dark-bg texture-grain" data-slide="2">
+  <div class="bg-image" style="background-image:url('https://images.unsplash.com/photo-1519750157634-b6d493a0f77c?w=1920&q=85');"></div>
+  <div class="bg-overlay"></div>
+  <div class="slide-inner">
+    <div class="two-col lean-left">
+      <div>
+        <div class="slide-number">02</div>
+        <div class="kicker anim fade-up">O ponto de partida</div>
+        <h2 class="section-title anim rise d1">
+          Punir ou <em>educar</em>?
+        </h2>
+        <div class="gold-divider"></div>
+        <p class="lead anim fade-up d3">
+          A pergunta atravessa toda a discussão sobre infância e juventude no Brasil. Para parte da sociedade, falar em medidas socioeducativas soa como impunidade. Para o ECA, é exatamente o oposto: <strong>responsabilizar sem abrir mão de proteger</strong>.
+        </p>
+        <p class="lead anim fade-up d4" style="margin-top:18px;">
+          O adolescente em conflito com a lei não é um pequeno adulto. É uma pessoa em desenvolvimento — e a resposta jurídica precisa reconhecer isso.
+        </p>
+
+        <div class="anim fade-up d5" style="margin-top:5vh;display:flex;gap:50px;">
+          <div>
+            <div class="stat-big" style="font-size:clamp(38px,4vw,56px);" data-count="228" data-count-delay="800">0</div>
+            <div class="stat-label">CF/88 — inimputabilidade</div>
+          </div>
+          <div>
+            <div class="stat-big" style="font-size:clamp(38px,4vw,56px);" data-count="103" data-count-delay="1000">0</div>
+            <div class="stat-label">ECA — ato infracional</div>
+          </div>
+          <div>
+            <div class="stat-big" style="font-size:clamp(38px,4vw,56px);" data-count="112" data-count-delay="1200">0</div>
+            <div class="stat-label">ECA — medidas</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="anim slide-right d3" style="position:relative;height:65vh;">
+        <div class="image-frame duotone parallax gold-border" style="height:100%;width:100%;">
+          <img src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=900&q=85" alt="Rua urbana brasileira ao entardecer"/>
+        </div>
+        <div style="position:absolute;bottom:24px;left:24px;right:24px;color:var(--cream);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;z-index:3;line-height:1.4;">
+          "Toda resposta jurídica nasce de uma escolha sobre o que se vê do sujeito."
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-pretitle">II  ·  Problema</div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 3 — CONCEITO LEGAL
+     ════════════════════════════════════════════════════════════ -->
+<section class="slide bg-cream light-bg texture-paper" data-slide="3">
+  <div class="bg-image" style="background-image:url('https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=1920&q=85');filter:brightness(.92) saturate(.4) sepia(.35);"></div>
+  <div class="bg-overlay"></div>
+  <div class="ornament-corner-tl"></div>
+  <div class="ornament-corner-br"></div>
+  <div class="slide-inner">
+    <div class="slide-number" style="color:var(--bordeaux);">03</div>
+    <div class="kicker dark anim fade-up">Estatuto da Criança e do Adolescente · Art. 103 e 104</div>
+    <h2 class="section-title anim rise d1">
+      Conceito <em>legal</em>
+    </h2>
+    <div class="gold-divider"></div>
+
+    <blockquote class="pull anim fade-up d2" style="margin:3vh 0 5vh;max-width:75ch;">
+      "Considera-se ato infracional a conduta descrita como crime ou contravenção penal."
+      <cite>ECA — Art. 103</cite>
+    </blockquote>
+
+    <div class="two-col" style="gap:4vw;">
+      <div class="anim slide-left d3" style="background:#fff;padding:36px;border-left:5px solid var(--gold-deep);box-shadow:0 12px 36px rgba(0,0,0,.06);transition:all .4s ease;">
+        <div style="font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold-deep);font-weight:700;margin-bottom:10px;">Crianças — até 12 anos incompletos</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--ink);margin-bottom:12px;">Medidas <em style="font-style:italic;font-weight:400;color:var(--gold-deep);">protetivas</em></h3>
+        <p style="font-size:15px;line-height:1.6;color:var(--slate);">
+          Aplicadas pelo Conselho Tutelar (art. 101). Foco no cuidado, encaminhamento familiar e suporte. <strong>Não há pretensão punitiva</strong>.
+        </p>
+      </div>
+      <div class="anim slide-right d4" style="background:#fff;padding:36px;border-left:5px solid var(--bordeaux);box-shadow:0 12px 36px rgba(0,0,0,.06);transition:all .4s ease;">
+        <div style="font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--bordeaux);font-weight:700;margin-bottom:10px;">Adolescentes — 12 a 18 anos</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--ink);margin-bottom:12px;">Medidas <em style="font-style:italic;font-weight:400;color:var(--bordeaux);">socioeducativas</em></h3>
+        <p style="font-size:15px;line-height:1.6;color:var(--slate);">
+          Penalmente inimputáveis (art. 104 ECA, art. 228 CF), mas <strong>responsabilizáveis</strong>. Devido processo legal, contraditório e ampla defesa garantidos.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-pretitle" style="color:var(--bordeaux);opacity:.4;">III  ·  Conceito</div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 4 — PSICOLOGIA E DESENVOLVIMENTO
+     ════════════════════════════════════════════════════════════ -->
+<section class="slide bg-night dark-bg texture-lines" data-slide="4" data-dust="10">
+  <div class="bg-image" style="background-image:url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1920&q=85');filter:brightness(.3) saturate(.4) hue-rotate(-10deg);"></div>
+  <div class="bg-overlay"></div>
+  <div class="slide-inner">
+    <div class="slide-number">04</div>
+    <div class="two-col">
+      <div>
+        <div class="kicker anim fade-up">Sujeito em desenvolvimento</div>
+        <h2 class="section-title anim rise d1">
+          O <em>cérebro</em> que ainda se constrói
+        </h2>
+        <div class="gold-divider"></div>
+
+        <p class="lead anim fade-up d3" style="margin-top:2vh;">
+          O córtex pré-frontal — região responsável pelo controle de impulsos, planejamento e avaliação de risco — só termina de amadurecer por volta dos <strong>25 anos</strong>. Enquanto isso, o sistema de recompensa já está a pleno vapor.
+        </p>
+
+        <blockquote class="pull anim fade-up d4" style="margin-top:3vh;color:var(--cream);">
+          "O cérebro adolescente é como um carro com um bom acelerador, mas freios fracos."
+          <cite>Laurence Steinberg — Temple University</cite>
+        </blockquote>
+
+        <p class="lead anim fade-up d5" style="margin-top:3vh;">
+          Por isso a intervenção precisa <strong>cuidar e responsabilizar ao mesmo tempo</strong>. A neurociência confirma o que o ECA pressupõe: o adolescente é alguém em formação — não um adulto em miniatura.
+        </p>
+      </div>
+
+      <div style="display:flex;justify-content:center;align-items:center;">
+        <svg class="network-svg" viewBox="0 0 560 480" xmlns="http://www.w3.org/2000/svg">
+          <!-- Linhas conectoras -->
+          <g stroke="var(--gold)" stroke-width="1.2" fill="none" opacity=".55">
+            <line class="net-line l1" x1="280" y1="240" x2="100" y2="80"/>
+            <line class="net-line l2" x1="280" y1="240" x2="460" y2="80"/>
+            <line class="net-line l3" x1="280" y1="240" x2="100" y2="400"/>
+            <line class="net-line l4" x1="280" y1="240" x2="460" y2="400"/>
+          </g>
+
+          <!-- Halo central -->
+          <circle class="center-glow" cx="280" cy="240" r="95" fill="none" stroke="var(--gold)" stroke-width=".5" opacity=".3"/>
+
+          <!-- Nó central -->
+          <g class="node-circle center">
+            <circle cx="280" cy="240" r="85" fill="var(--bordeaux)" stroke="var(--gold)" stroke-width="2"/>
+          </g>
+          <text class="center-text" x="280" y="234" text-anchor="middle" fill="var(--cream)" font-family="Playfair Display" font-size="18" font-style="italic" font-weight="600">Adolescente</text>
+          <text class="center-text" x="280" y="256" text-anchor="middle" fill="var(--gold-soft)" font-family="Inter" font-size="9" letter-spacing="2" font-weight="600">EM DESENVOLVIMENTO</text>
+
+          <!-- Nós periféricos -->
+          <g class="node-circle n1">
+            <circle cx="100" cy="80" r="50" fill="rgba(201,165,87,.15)" stroke="var(--gold)" stroke-width="1"/>
+          </g>
+          <text class="t1" x="100" y="76" text-anchor="middle" fill="var(--gold-soft)" font-family="Playfair Display" font-size="15" font-style="italic" font-weight="600">Família</text>
+          <text class="t1" x="100" y="94" text-anchor="middle" fill="var(--cream)" font-family="Inter" font-size="9" opacity=".65">vínculos</text>
+
+          <g class="node-circle n2">
+            <circle cx="460" cy="80" r="50" fill="rgba(201,165,87,.15)" stroke="var(--gold)" stroke-width="1"/>
+          </g>
+          <text class="t2" x="460" y="76" text-anchor="middle" fill="var(--gold-soft)" font-family="Playfair Display" font-size="15" font-style="italic" font-weight="600">Escola</text>
+          <text class="t2" x="460" y="94" text-anchor="middle" fill="var(--cream)" font-family="Inter" font-size="9" opacity=".65">pertencimento</text>
+
+          <g class="node-circle n3">
+            <circle cx="100" cy="400" r="50" fill="rgba(201,165,87,.15)" stroke="var(--gold)" stroke-width="1"/>
+          </g>
+          <text class="t3" x="100" y="396" text-anchor="middle" fill="var(--gold-soft)" font-family="Playfair Display" font-size="15" font-style="italic" font-weight="600">Grupo</text>
+          <text class="t3" x="100" y="414" text-anchor="middle" fill="var(--cream)" font-family="Inter" font-size="9" opacity=".65">pares · identidade</text>
+
+          <g class="node-circle n4">
+            <circle cx="460" cy="400" r="50" fill="rgba(201,165,87,.15)" stroke="var(--gold)" stroke-width="1"/>
+          </g>
+          <text class="t4" x="460" y="396" text-anchor="middle" fill="var(--gold-soft)" font-family="Playfair Display" font-size="15" font-style="italic" font-weight="600">Território</text>
+          <text class="t4" x="460" y="414" text-anchor="middle" fill="var(--cream)" font-family="Inter" font-size="9" opacity=".65">contexto social</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="slide-pretitle">IV  ·  Psicologia</div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 5 — GRAVIDADE
+     ════════════════════════════════════════════════════════════ -->
+<section class="slide bg-cream light-bg texture-paper" data-slide="5">
+  <div class="bg-image" style="background-image:url('https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=1920&q=85');filter:brightness(.95) saturate(.3) sepia(.4);"></div>
+  <div class="bg-overlay"></div>
+  <div class="ornament-corner-tl"></div>
+  <div class="slide-inner">
+    <div class="slide-number" style="color:var(--bordeaux);">05</div>
+    <div class="kicker dark anim fade-up">Escala de gravidade</div>
+    <h2 class="section-title anim rise d1">
+      Do leve ao <em>grave</em>
+    </h2>
+    <div class="gold-divider"></div>
+    <p class="lead anim fade-up d2" style="margin-top:2vh;max-width:80ch;">
+      O ECA não escalona o ato infracional por nome — todos recebem a mesma denominação. Mas a <strong>gravidade concreta</strong>, somada ao contexto, orienta a escolha da medida adequada (art. 112, § único).
+    </p>
+
+    <div class="gravity-equalizer anim fade-up d3">
+      <div class="eq-track">
+        <div class="eq-fill low" style="width:30%;"></div>
+        <div class="eq-content">
+          <span class="gravity-label">Baixo</span>
+          <span class="gravity-desc">Vandalismo, furtos simples, dano patrimonial leve</span>
+        </div>
+      </div>
+      <div class="eq-track">
+        <div class="eq-fill mid" style="width:60%;"></div>
+        <div class="eq-content">
+          <span class="gravity-label">Médio</span>
+          <span class="gravity-desc">Roubo com ameaça, lesão corporal, agressão física</span>
+        </div>
+      </div>
+      <div class="eq-track">
+        <div class="eq-fill high" style="width:100%;"></div>
+        <div class="eq-content">
+          <span class="gravity-label">Alto</span>
+          <span class="gravity-desc">Tráfico, uso de arma de fogo, latrocínio, tentativa de homicídio</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="anim fade-up d6" style="margin-top:4vh;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--muted);max-width:70ch;">
+      A gravidade do ato condiciona — mas <em>não determina sozinha</em> — a medida aplicada. A história do adolescente importa tanto quanto o fato.
+    </p>
+  </div>
+  <div class="slide-pretitle" style="color:var(--bordeaux);opacity:.4;">V  ·  Gravidade</div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 6 — MEDIDAS SOCIOEDUCATIVAS
+     ════════════════════════════════════════════════════════════ -->
+<section class="slide bg-paper light-bg texture-paper" data-slide="6">
+  <div class="bg-image" style="background-image:url('https://images.unsplash.com/photo-1568667256549-094345857637?w=1920&q=85');filter:brightness(.9) saturate(.35) sepia(.4);"></div>
+  <div class="bg-overlay"></div>
+  <div class="slide-inner">
+    <div class="slide-number" style="color:var(--bordeaux);">06</div>
+    <div class="kicker dark anim fade-up">Estatuto da Criança e do Adolescente · Art. 112</div>
+    <h2 class="section-title anim rise d1">
+      Medidas <em>graduadas</em>
+    </h2>
+    <div class="gold-divider"></div>
+    <p class="lead anim fade-up d2" style="margin-top:1vh;max-width:80ch;">
+      A medida socioeducativa não é castigo. É resposta jurídica com finalidade pedagógica — escolhida a partir da gravidade do ato, do contexto e da capacidade de cumprimento.
+    </p>
+
+    <div class="measures-stairs anim fade-up d3" style="max-width:920px;">
+      <div class="measure-item">
+        <div class="measure-num">I</div>
+        <div>
+          <div class="measure-title">Advertência</div>
+          <div class="measure-sub">Repreensão verbal pelo juiz, reduzida a termo. Art. 115.</div>
+        </div>
+        <div class="measure-tag">+ Leve</div>
+      </div>
+      <div class="measure-item">
+        <div class="measure-num">II</div>
+        <div>
+          <div class="measure-title">Reparação do dano</div>
+          <div class="measure-sub">Restituição, ressarcimento ou compensação à vítima. Art. 116.</div>
+        </div>
+        <div class="measure-tag">·</div>
+      </div>
+      <div class="measure-item">
+        <div class="measure-num">III</div>
+        <div>
+          <div class="measure-title">Prestação de serviços à comunidade</div>
+          <div class="measure-sub">Tarefas gratuitas de interesse geral, até 6 meses. Art. 117.</div>
+        </div>
+        <div class="measure-tag">·</div>
+      </div>
+      <div class="measure-item">
+        <div class="measure-num">IV</div>
+        <div>
+          <div class="measure-title">Liberdade assistida / Semiliberdade</div>
+          <div class="measure-sub">Acompanhamento por orientador (LA) ou regime de transição (SL). Arts. 118–120.</div>
+        </div>
+        <div class="measure-tag">·</div>
+      </div>
+      <div class="measure-item">
+        <div class="measure-num">V</div>
+        <div>
+          <div class="measure-title">Internação</div>
+          <div class="measure-sub">Medida excepcional, breve, em estabelecimento educacional. Art. 121.</div>
+        </div>
+        <div class="measure-tag">+ Grave</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-pretitle" style="color:var(--bordeaux);opacity:.4;">VI  ·  Medidas</div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 7 — INTERNAÇÃO COMO EXCEÇÃO
+     ════════════════════════════════════════════════════════════ -->
+<section class="slide bg-bordeaux dark-bg texture-grain" data-slide="7" data-dust="12">
+  <div class="bg-image" style="background-image:url('https://images.unsplash.com/photo-1453873531674-2151bcd01707?w=1920&q=85');filter:brightness(.3) saturate(.5) hue-rotate(-20deg);"></div>
+  <div class="bg-overlay"></div>
+  <div class="slide-inner">
+    <div class="slide-number">07</div>
+    <div class="two-col lean-left">
+      <div>
+        <div class="kicker anim fade-up" style="color:var(--gold-soft);">ECA · Art. 122 — Subsidiariedade</div>
+        <h2 class="section-title anim rise d1">
+          Internação: <em>último recurso</em>
+        </h2>
+        <div class="gold-divider"></div>
+        <p class="lead anim fade-up d2" style="margin-top:1vh;opacity:.92;">
+          A internação só pode ser aplicada quando <strong>nenhuma outra medida</strong> se mostrar adequada. É excepcional, breve e respeita a condição peculiar do adolescente.
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:4vh;">
+          <div class="fact-card anim slide-left d3">
+            <div class="fact-card-label">Inciso I</div>
+            <div class="fact-card-content">Ato infracional cometido mediante <strong>grave ameaça ou violência</strong> contra pessoa.</div>
+          </div>
+          <div class="fact-card anim slide-left d4">
+            <div class="fact-card-label">Inciso II</div>
+            <div class="fact-card-content"><strong>Reiteração</strong> no cometimento de outras infrações graves.</div>
+          </div>
+          <div class="fact-card anim slide-left d5">
+            <div class="fact-card-label">Inciso III</div>
+            <div class="fact-card-content"><strong>Descumprimento reiterado e injustificável</strong> de medida anteriormente imposta.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+        <div class="anim zoom d2" style="margin-bottom:2vh;">
+          <div class="stat-big glow-num" style="color:var(--gold-soft);" data-count="11664" data-count-delay="800">0</div>
+          <div class="stat-label" style="color:var(--cream);">adolescentes em medidas de meio fechado<br>SINASE 2023</div>
+        </div>
+
+        <div class="anim fade-up d4" style="width:80%;height:1px;background:var(--gold);opacity:.3;margin:3vh 0;"></div>
+
+        <div class="anim fade-up d5" style="display:flex;gap:40px;justify-content:center;">
+          <div>
+            <div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--gold-soft);" data-count="9656" data-count-delay="1400">0</div>
+            <div style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;opacity:.7;margin-top:4px;">Internação · Semiliberdade</div>
+          </div>
+          <div>
+            <div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--gold-soft);" data-count="1786" data-count-delay="1600">0</div>
+            <div style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;opacity:.7;margin-top:4px;">Internação provisória</div>
+          </div>
+        </div>
+
+        <p class="anim fade-up d6" style="margin-top:4vh;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;opacity:.75;max-width:36ch;text-align:center;">
+          Brasil, 2023 — dado oficial do Sistema Nacional de Atendimento Socioeducativo.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-pretitle" style="color:var(--gold-soft);">VII  ·  Excepcionalidade</div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 8 — CASO 1: TRÁFICO E REINCIDÊNCIA
+     ════════════════════════════════════════════════════════════ -->
+<section class="slide bg-charcoal dark-bg texture-grain" data-slide="8">
+  <div class="bg-image" style="background-image:url('https://images.unsplash.com/photo-1502635385003-ee1e6a1a742d?w=1920&q=85');filter:brightness(.3) saturate(.6) hue-rotate(-10deg);"></div>
+  <div class="bg-overlay"></div>
+  <div class="slide-inner">
+    <div class="slide-number">08</div>
+    <div class="two-col">
+      <div>
+        <span class="case-tag anim fade-up">Caso clínico-jurídico  ·  I</span>
+        <h2 class="section-title anim rise d1">
+          Tráfico e <em class="decrypt">reincidência</em>
+        </h2>
+        <div class="gold-divider"></div>
+
+        <p class="lead anim fade-up d2" style="margin-top:2vh;">
+          Adolescente de 16 anos, segunda passagem por tráfico de entorpecentes. Reside em região vulnerável, com pai ausente e mãe trabalhando turnos longos. Rede de apoio fragilizada.
+        </p>
+
+        <div class="case-frame anim fade-up d4" style="margin-top:4vh;">
+          <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--gold-soft);margin-bottom:14px;">Decisão articulada</div>
+          <div style="display:grid;gap:14px;">
+            <div style="display:flex;gap:14px;align-items:start;">
+              <div style="color:var(--gold);font-family:'Playfair Display',serif;font-style:italic;font-size:14px;flex-shrink:0;min-width:90px;">JURÍDICO</div>
+              <div style="font-size:15px;line-height:1.5;">Internação com possibilidade de atividades externas (art. 121, §1º). Subsidiariedade observada (art. 122, II).</div>
+            </div>
+            <div style="height:1px;background:rgba(201,165,87,.15);"></div>
+            <div style="display:flex;gap:14px;align-items:start;">
+              <div style="color:var(--gold);font-family:'Playfair Display',serif;font-style:italic;font-size:14px;flex-shrink:0;min-width:90px;">CLÍNICO</div>
+              <div style="font-size:15px;line-height:1.5;">Acompanhamento psicossocial contínuo. Trabalho com vínculo familiar e projeto de vida.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="anim slide-right d3" style="position:relative;height:65vh;">
+        <div class="image-frame duotone gold-border sweep clip-reveal" style="height:100%;">
+          <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=900&q=85" alt="Cena urbana periférica"/>
+        </div>
+        <div style="position:absolute;top:24px;right:24px;background:var(--gold);color:var(--charcoal);padding:8px 14px;font-family:'Playfair Display',serif;font-style:italic;font-size:13px;z-index:3;box-shadow:0 4px 12px rgba(0,0,0,.3);">
+          16 anos
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-pretitle">VIII  ·  Caso I</div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 9 — CASO 2: VIOLÊNCIA NA ESCOLA
+     ════════════════════════════════════════════════════════════ -->
+<section class="slide bg-charcoal dark-bg texture-grain" data-slide="9">
+  <div class="bg-image" style="background-image:url('https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=1920&q=85');filter:brightness(.25) saturate(.5) hue-rotate(-15deg);"></div>
+  <div class="bg-overlay"></div>
+  <div class="slide-inner">
+    <div class="slide-number">09</div>
+    <div class="two-col lean-right">
+      <div class="anim slide-left d2" style="position:relative;height:65vh;">
+        <div class="image-frame duotone gold-border sweep clip-reveal" style="height:100%;">
+          <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=900&q=85" alt="Corredor escolar vazio"/>
+        </div>
+        <div style="position:absolute;top:24px;left:24px;background:var(--bordeaux);color:var(--cream);padding:8px 14px;font-family:'Playfair Display',serif;font-style:italic;font-size:13px;z-index:3;box-shadow:0 4px 12px rgba(0,0,0,.3);">
+          17 anos · grave ameaça
+        </div>
+        <div style="position:absolute;bottom:24px;left:24px;right:24px;color:var(--cream);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;z-index:3;line-height:1.4;">
+          "Onde deveria haver acolhimento, houve violência."
+        </div>
+      </div>
+
+      <div>
+        <span class="case-tag anim fade-up">Caso clínico-jurídico  ·  II</span>
+        <h2 class="section-title anim rise d1">
+          Violência <em class="decrypt">grave</em>
+        </h2>
+        <div class="gold-divider"></div>
+
+        <p class="lead anim fade-up d2" style="margin-top:2vh;">
+          Adolescente envolvido em tentativa de homicídio dentro do ambiente escolar. Vítima em risco. Histórico anterior sem registros de medidas.
+        </p>
+
+        <p class="lead anim fade-up d3" style="margin-top:14px;">
+          A resposta precisa equilibrar três eixos: <strong>proteção da vítima</strong>, <strong>responsabilização educativa</strong> do adolescente e <strong>reintegração</strong> ao convívio social — quando segura.
+        </p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4vh;">
+          <div class="fact-card anim fade-up d4">
+            <div class="fact-card-label">Eixo I</div>
+            <div class="fact-card-content">Internação (art. 122, I) — grave ameaça à pessoa.</div>
+          </div>
+          <div class="fact-card anim fade-up d5">
+            <div class="fact-card-label">Eixo II</div>
+            <div class="fact-card-content">Avaliação psicológica + atendimento individual.</div>
+          </div>
+          <div class="fact-card anim fade-up d5">
+            <div class="fact-card-label">Eixo III</div>
+            <div class="fact-card-content">Programa de reintegração escolar gradual.</div>
+          </div>
+          <div class="fact-card anim fade-up d6">
+            <div class="fact-card-label">Eixo IV</div>
+            <div class="fact-card-content">Medidas protetivas à vítima e à família.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-pretitle">IX  ·  Caso II</div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 10 — CASO 3: REITERAÇÃO
+     ════════════════════════════════════════════════════════════ -->
+<section class="slide bg-charcoal dark-bg texture-grain" data-slide="10">
+  <div class="bg-image" style="background-image:url('https://images.unsplash.com/photo-1558981852-426c6c22a060?w=1920&q=85');filter:brightness(.25) saturate(.4) hue-rotate(-20deg);"></div>
+  <div class="bg-overlay"></div>
+  <div class="slide-inner">
+    <div class="slide-number">10</div>
+    <div class="two-col">
+      <div>
+        <span class="case-tag anim fade-up">Caso clínico-jurídico  ·  III</span>
+        <h2 class="section-title anim rise d1">
+          Quando a medida <em>falhou</em>
+        </h2>
+        <div class="gold-divider"></div>
+
+        <p class="lead anim fade-up d2" style="margin-top:2vh;">
+          Adolescente com três passagens registradas — roubos e agressões. Liberdade assistida cumprida parcialmente. PSC interrompida. A medida anterior <em>não foi suficiente</em>. O que falhou?
+        </p>
+
+        <blockquote class="pull anim fade-up d3" style="margin-top:3vh;color:var(--cream);font-size:clamp(18px,1.9vw,24px);">
+          "A reiteração raramente é só do adolescente. É da rede que não se sustentou."
+          <cite>Reflexão socioeducativa</cite>
+        </blockquote>
+
+        <p class="lead anim fade-up d5" style="margin-top:3vh;">
+          A resposta não pode ser apenas <em>endurecer</em>. Precisa <strong>reler o caso</strong>: o que do contexto não foi acolhido pela medida anterior? Que vínculo se rompeu? Que oportunidade ficou de fora?
+        </p>
+      </div>
+
+      <div style="display:flex;justify-content:center;align-items:center;">
+        <svg class="network-svg" viewBox="0 0 480 480" style="max-width:480px;" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="var(--gold)" stroke-width="1" fill="none" opacity=".5">
+            <line class="net-line l1" x1="240" y1="240" x2="240" y2="60"/>
+            <line class="net-line l2" x1="240" y1="240" x2="420" y2="120"/>
+            <line class="net-line l3" x1="240" y1="240" x2="420" y2="360"/>
+            <line class="net-line l4" x1="240" y1="240" x2="240" y2="420"/>
+            <line class="net-line l5" x1="240" y1="240" x2="60" y2="360"/>
+            <line class="net-line l6" x1="240" y1="240" x2="60" y2="120"/>
+          </g>
+
+          <g class="node-circle center">
+            <circle cx="240" cy="240" r="78" fill="var(--bordeaux)" stroke="var(--gold)" stroke-width="2"/>
+          </g>
+          <text class="center-text" x="240" y="236" text-anchor="middle" fill="var(--cream)" font-family="Playfair Display" font-size="16" font-style="italic" font-weight="600">Adolescente</text>
+          <text class="center-text" x="240" y="256" text-anchor="middle" fill="var(--gold-soft)" font-family="Inter" font-size="9" letter-spacing="2" font-weight="600">REINCIDENTE</text>
+
+          <g class="node-circle n1">
+            <circle cx="240" cy="60" r="42" fill="rgba(201,165,87,.12)" stroke="var(--gold)" stroke-width="1"/>
+          </g>
+          <text class="t1" x="240" y="58" text-anchor="middle" fill="var(--gold-soft)" font-family="Playfair Display" font-size="12" font-style="italic" font-weight="600">Justiça</text>
+          <text class="t1" x="240" y="74" text-anchor="middle" fill="var(--cream)" font-family="Inter" font-size="8" opacity=".65">Vara da Infância</text>
+
+          <g class="node-circle n2">
+            <circle cx="420" cy="120" r="42" fill="rgba(201,165,87,.12)" stroke="var(--gold)" stroke-width="1"/>
+          </g>
+          <text class="t2" x="420" y="118" text-anchor="middle" fill="var(--gold-soft)" font-family="Playfair Display" font-size="12" font-style="italic" font-weight="600">Escola</text>
+          <text class="t2" x="420" y="134" text-anchor="middle" fill="var(--cream)" font-family="Inter" font-size="8" opacity=".65">vínculo escolar</text>
+
+          <g class="node-circle n3">
+            <circle cx="420" cy="360" r="42" fill="rgba(201,165,87,.12)" stroke="var(--gold)" stroke-width="1"/>
+          </g>
+          <text class="t3" x="420" y="358" text-anchor="middle" fill="var(--gold-soft)" font-family="Playfair Display" font-size="12" font-style="italic" font-weight="600">CREAS</text>
+          <text class="t3" x="420" y="374" text-anchor="middle" fill="var(--cream)" font-family="Inter" font-size="8" opacity=".65">meio aberto</text>
+
+          <g class="node-circle n4">
+            <circle cx="240" cy="420" r="42" fill="rgba(201,165,87,.12)" stroke="var(--gold)" stroke-width="1"/>
+          </g>
+          <text class="t4" x="240" y="418" text-anchor="middle" fill="var(--gold-soft)" font-family="Playfair Display" font-size="12" font-style="italic" font-weight="600">Família</text>
+          <text class="t4" x="240" y="434" text-anchor="middle" fill="var(--cream)" font-family="Inter" font-size="8" opacity=".65">núcleo afetivo</text>
+
+          <g class="node-circle n5">
+            <circle cx="60" cy="360" r="42" fill="rgba(201,165,87,.12)" stroke="var(--gold)" stroke-width="1"/>
+          </g>
+          <text class="t5" x="60" y="358" text-anchor="middle" fill="var(--gold-soft)" font-family="Playfair Display" font-size="12" font-style="italic" font-weight="600">CAPS</text>
+          <text class="t5" x="60" y="374" text-anchor="middle" fill="var(--cream)" font-family="Inter" font-size="8" opacity=".65">saúde mental</text>
+
+          <g class="node-circle n6">
+            <circle cx="60" cy="120" r="42" fill="rgba(201,165,87,.12)" stroke="var(--gold)" stroke-width="1"/>
+          </g>
+          <text class="t6" x="60" y="118" text-anchor="middle" fill="var(--gold-soft)" font-family="Playfair Display" font-size="12" font-style="italic" font-weight="600">Defensoria</text>
+          <text class="t6" x="60" y="134" text-anchor="middle" fill="var(--cream)" font-family="Inter" font-size="8" opacity=".65">garantias</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="slide-pretitle">X  ·  Caso III</div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 11 — DEBATE MAIORIDADE
+     ════════════════════════════════════════════════════════════ -->
+<section class="slide bg-cream light-bg texture-paper" data-slide="11">
+  <div class="bg-image" style="background-image:url('https://images.unsplash.com/photo-1589994965851-a8f479c573a9?w=1920&q=85');filter:brightness(.95) saturate(.3) sepia(.35);"></div>
+  <div class="bg-overlay"></div>
+  <div class="ornament-corner-tl"></div>
+  <div class="ornament-corner-br"></div>
+  <div class="slide-inner">
+    <div class="slide-number" style="color:var(--bordeaux);">11</div>
+    <div class="kicker dark anim fade-up" style="justify-content:center;text-align:center;">PEC 171/93 — o debate público</div>
+    <h2 class="section-title anim rise d1" style="text-align:center;">
+      Maioridade penal: <em>manter ou reduzir</em>?
+    </h2>
+    <div class="gold-divider center"></div>
+
+    <p class="lead anim fade-up d2" style="text-align:center;margin:0 auto;max-width:75ch;">
+      O artigo 228 da Constituição estabelece a inimputabilidade penal aos menores de 18 anos. Movimentos pela redução enfrentam barreiras constitucionais e científicas significativas.
+    </p>
+
+    <div class="debate-grid">
+      <div class="debate-side pro anim slide-left d3">
+        <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--bordeaux);opacity:.8;">A favor da redução</div>
+        <h4 style="margin-top:8px;">Punição compatível com o ato</h4>
+        <p>"Crimes graves cometidos por adolescentes precisam de resposta penal proporcional. A sociedade exige sensação de justiça."</p>
+        <p>"A medida socioeducativa, na prática, não tem se mostrado eficaz contra crimes graves."</p>
+      </div>
+
+      <div class="scale-wrap" style="align-self:center;">
+        <img class="scale-img" src="data:image/png;base64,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" alt="Balança da justiça"/>
+      </div>
+
+      <div class="debate-side con anim slide-right d4">
+        <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#3E5C3E;opacity:.8;">Contra a redução</div>
+        <h4 style="margin-top:8px;">Sujeito em desenvolvimento</h4>
+        <p>"Cláusula pétrea do art. 228, CF. Reduzir contraria a Doutrina da Proteção Integral e tratados internacionais ratificados pelo Brasil."</p>
+        <p>"Neurociência: 2/3 a 3/4 dos jovens com comportamento violento <em>amadurecem</em> e abandonam o padrão até a vida adulta."</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-pretitle" style="color:var(--bordeaux);opacity:.4;">XI  ·  Debate</div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 12 — SOLUÇÕES
+     ════════════════════════════════════════════════════════════ -->
+<section class="slide bg-bordeaux dark-bg texture-grain" data-slide="12" data-dust="10">
+  <div class="bg-image" style="background-image:url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=85');filter:brightness(.25) saturate(.5);"></div>
+  <div class="bg-overlay"></div>
+  <div class="slide-inner">
+    <div class="slide-number">12</div>
+    <div class="kicker anim fade-up" style="color:var(--gold-soft);">Caminhos possíveis</div>
+    <h2 class="section-title anim rise d1">
+      O que <em>realmente</em> funciona
+    </h2>
+    <div class="gold-divider"></div>
+    <p class="lead anim fade-up d2" style="margin-top:1vh;max-width:75ch;opacity:.92;">
+      A literatura é convergente: medidas em meio aberto, com forte componente psicossocial e vínculo comunitário, têm melhores resultados de reinserção do que internação prolongada.
+    </p>
+
+    <div class="three-col" style="margin-top:5vh;">
+      <div class="solution-card anim fade-up d3">
+        <div class="solution-num">01</div>
+        <h4 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;margin:14px 0 10px;">Prevenção primária</h4>
+        <p style="font-size:14px;line-height:1.55;opacity:.85;">
+          Investimento em educação integral, programas esportivos e culturais nas comunidades, fortalecimento de vínculos familiares antes do conflito.
+        </p>
+      </div>
+      <div class="solution-card anim fade-up d4">
+        <div class="solution-num">02</div>
+        <h4 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;margin:14px 0 10px;">Equipe interprofissional</h4>
+        <p style="font-size:14px;line-height:1.55;opacity:.85;">
+          Pedagogo, psicólogo e assistente social na Vara da Infância (arts. 150-151, ECA). Avaliação integral antes da decisão.
+        </p>
+      </div>
+      <div class="solution-card anim fade-up d5">
+        <div class="solution-num">03</div>
+        <h4 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;margin:14px 0 10px;">Medidas personalizadas</h4>
+        <p style="font-size:14px;line-height:1.55;opacity:.85;">
+          Plano Individual de Atendimento (PIA). Cada adolescente é avaliado pelo contexto e pelo potencial pedagógico — não só pelo ato.
+        </p>
+      </div>
+      <div class="solution-card anim fade-up d5">
+        <div class="solution-num">04</div>
+        <h4 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;margin:14px 0 10px;">Meio aberto reforçado</h4>
+        <p style="font-size:14px;line-height:1.55;opacity:.85;">
+          Liberdade assistida e PSC bem estruturadas, com CREAS funcionando como rede ativa — não só de cumprimento, mas de transformação.
+        </p>
+      </div>
+      <div class="solution-card anim fade-up d6">
+        <div class="solution-num">05</div>
+        <h4 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;margin:14px 0 10px;">Internação como exceção</h4>
+        <p style="font-size:14px;line-height:1.55;opacity:.85;">
+          Quando inevitável (art. 122), deve ser breve, com atividades pedagógicas reais e equipe técnica qualificada. Não pode parecer prisão.
+        </p>
+      </div>
+      <div class="solution-card anim fade-up d6">
+        <div class="solution-num">06</div>
+        <h4 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;margin:14px 0 10px;">Direito + Psicologia</h4>
+        <p style="font-size:14px;line-height:1.55;opacity:.85;">
+          Integração efetiva, não decorativa. O juiz precisa do laudo, e o psicólogo precisa entender o procedimento. A escuta vale tanto quanto a sentença.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-pretitle" style="color:var(--gold-soft);">XII  ·  Caminhos</div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 13 — CONCLUSÃO
+     ════════════════════════════════════════════════════════════ -->
+<section class="slide bg-night dark-bg texture-grain" data-slide="13" data-dust="20">
+  <div class="bg-image" style="background-image:url('https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=1920&q=85');filter:brightness(.3) saturate(.5) sepia(.2);"></div>
+  <div class="bg-overlay"></div>
+  <div class="ornament-corner-tl"></div>
+  <div class="ornament-corner-br"></div>
+  <div class="slide-inner">
+    <div class="slide-number">13</div>
+    <div class="center-stack">
+      <div class="kicker anim fade-up" style="justify-content:center;">Considerações finais</div>
+      <h2 class="section-title anim rise d1">
+        Responsabilizar <em>é</em> proteger.
+      </h2>
+      <div class="gold-divider center"></div>
+
+      <p class="lead anim fade-up d2" style="margin:3vh auto 0;text-align:center;">
+        O adolescente que comete um ato infracional não escolheu sozinho o caminho que o trouxe ali. Não isenta — mas explica. E muda o que a resposta jurídica precisa fazer.
+      </p>
+
+      <div class="path-line">
+        <div class="path-node"><span>Ato</span></div>
+        <div class="path-arrow"></div>
+        <div class="path-node"><span>Escuta</span></div>
+        <div class="path-arrow"></div>
+        <div class="path-node"><span>Medida</span></div>
+        <div class="path-arrow"></div>
+        <div class="path-node final"><span>Sujeito</span></div>
+      </div>
+
+      <blockquote class="pull anim fade-up d6" style="margin:5vh auto 0;text-align:left;padding-left:36px;max-width:62ch;font-size:clamp(22px,2.6vw,32px);">
+        Direito e Psicologia não disputam o adolescente.<br>
+        Eles se completam para <em style="color:var(--gold);">enxergá-lo inteiro</em> — e devolvê-lo, sempre que possível, à possibilidade de outro futuro.
+        <cite>Encerramento</cite>
+      </blockquote>
+    </div>
+  </div>
+  <div class="slide-pretitle">XIII  ·  Fim</div>
+</section>
+
+</div>
+
+<!-- Controles -->
+<div class="controls">
+  <button id="theme-toggle" aria-label="Modo Luxo Noturno" style="margin-right:15px; border-radius:50%;">☾</button>
+  <button id="prev" aria-label="Anterior">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <div class="counter"><strong id="cur">1</strong> / <span id="tot">13</span></div>
+  <button id="next" aria-label="Próximo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><path d="M9 18l6-6-6-6"/></svg>
+  </button>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   ODOMETER / COUNTER ANIMATIONS (Anim #8, #10)
+   ════════════════════════════════════════════════════════════ */
+function animateCounter(el, target, duration = 1400, suffix = '') {
+  const start = 0;
+  const startTime = performance.now();
+  const isInteger = Number.isInteger(target);
+  function tick(now){
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = start + (target - start) * eased;
+    el.textContent = (isInteger ? Math.round(current) : current.toFixed(1))
+      .toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + suffix;
+    if(progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ════════════════════════════════════════════════════════════
+   LETTER-BY-LETTER SETUP (Anim #4)
+   ════════════════════════════════════════════════════════════ */
+function setupLetterReveal(el) {
+  if(el.dataset.processed) return;
+  el.dataset.processed = '1';
+  const text = el.textContent;
+  const words = text.split(' ');
+  el.innerHTML = words.map((word, wi) => {
+    const chars = word.split('').map((c, ci) => {
+      const totalIdx = words.slice(0, wi).reduce((acc, w) => acc + w.length, 0) + ci;
+      return `<span class="char" style="transition-delay:${.3 + totalIdx * 0.03}s">${c}</span>`;
+    }).join('');
+    return `<span class="word">${chars}</span>`;
+  }).join(' ');
+}
+
+/* ════════════════════════════════════════════════════════════
+   PARTICLE DUST INJETOR (Anim #3)
+   ════════════════════════════════════════════════════════════ */
+function injectDust(slide, count = 14) {
+  if(slide.querySelector('.dust-layer')) return;
+  const layer = document.createElement('div');
+  layer.className = 'dust-layer';
+  for(let i = 0; i < count; i++){
+    const p = document.createElement('span');
+    p.className = 'dust-particle';
+    p.style.left = (Math.random() * 100) + '%';
+    p.style.animationDuration = (12 + Math.random() * 10) + 's';
+    p.style.animationDelay = (Math.random() * 12) + 's';
+    p.style.opacity = .25 + Math.random() * .5;
+    const size = 2 + Math.random() * 4;
+    p.style.width = p.style.height = size + 'px';
+    layer.appendChild(p);
+  }
+  slide.appendChild(layer);
+}
+
+/* ════════════════════════════════════════════════════════════
+   NAVEGAÇÃO + TRIGGERS
+   ════════════════════════════════════════════════════════════ */
+let slides, totalSlides, idx = 0;
+const curEl = document.getElementById('cur');
+const totEl = document.getElementById('tot');
+const progEl = document.getElementById('progress');
+
+function activateSlide(slide) {
+  // Letter reveal
+  slide.querySelectorAll('.letter-reveal').forEach(setupLetterReveal);
+  // Particle dust em slides marcados
+  if(slide.dataset.dust) injectDust(slide, parseInt(slide.dataset.dust));
+  // Counters
+  slide.querySelectorAll('[data-count]').forEach(el => {
+    if(el.dataset.counted) return;
+    el.dataset.counted = '1';
+    const target = parseFloat(el.dataset.count);
+    const delay = parseInt(el.dataset.countDelay || '600');
+    const suffix = el.dataset.countSuffix || '';
+    el.textContent = '0';
+    setTimeout(() => animateCounter(el, target, 1400, suffix), delay);
+  });
+  
+  // Decrypt titles
+  triggerDecrypt(slide);
+}
+
+function go(n){
+  if(n<0||n>=totalSlides) return;
+  
+  let wipe = document.querySelector('.glass-wipe');
+  if(!wipe) {
+    wipe = document.createElement('div');
+    wipe.className = 'glass-wipe';
+    document.body.appendChild(wipe);
+  }
+  wipe.style.transition = 'none';
+  wipe.style.left = '-100%';
+  void wipe.offsetWidth;
+  wipe.classList.add('wiping');
+
+  slides[idx].classList.add('leaving');
+  slides[idx].classList.remove('active');
+  setTimeout(() => slides[idx].classList.remove('leaving'), 900);
+  idx = n;
+  
+  setTimeout(() => {
+    slides[idx].classList.add('active');
+    curEl.textContent = idx+1;
+    progEl.style.width = ((idx+1)/totalSlides*100) + '%';
+    
+    // Atualiza Nav de Constelação
+    document.querySelectorAll('.const-dot').forEach((d, i) => {
+      d.classList.toggle('active', i === idx);
+    });
+    
+    activateSlide(slides[idx]);
+  }, 150);
+}
+
+/* ════════════════════════════════════════════════════════════
+   GLOBAL PARALLAX, SPOTLIGHT & SHADOW
+   ════════════════════════════════════════════════════════════ */
+function initGlobalMouseFX() {
+  if (window.matchMedia("(pointer: coarse)").matches) return;
+  document.addEventListener('mousemove', (e) => {
+    const activeSlide = document.querySelector('.slide.active');
+    if(!activeSlide) return;
+    
+    // Spotlight
+    const overlay = activeSlide.querySelector('.bg-overlay');
+    if(overlay) {
+      overlay.style.setProperty('--mouse-x', `${e.clientX}px`);
+      overlay.style.setProperty('--mouse-y', `${e.clientY}px`);
+    }
+    
+    // Background Parallax
+    const bg = activeSlide.querySelector('.bg-image');
+    if(bg) {
+      const offsetX = (e.clientX / window.innerWidth - 0.5) * -40;
+      const offsetY = (e.clientY / window.innerHeight - 0.5) * -40;
+      bg.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(1.12)`;
+    }
+    
+    // Dynamic Shadow
+    activeSlide.querySelectorAll('.fact-card, .case-frame').forEach(el => {
+      if(el.classList.contains('focus-dim')) return;
+      const dropX = (e.clientX / window.innerWidth - 0.5) * -25;
+      const dropY = (e.clientY / window.innerHeight - 0.5) * -25;
+      el.style.boxShadow = `${dropX}px ${dropY}px 30px rgba(0,0,0,0.35)`;
+    });
+    
+    // Glassmorphism Glow Border (Slide 12)
+    activeSlide.querySelectorAll('.solution-card').forEach(card => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mouse-x', `${x}px`);
+      card.style.setProperty('--mouse-y', `${y}px`);
+    });
+  });
+}
+
+/* ════════════════════════════════════════════════════════════
+   DECRYPT TYPOGRAPHY
+   ════════════════════════════════════════════════════════════ */
+function triggerDecrypt(slide) {
+  const elements = slide.querySelectorAll('.decrypt');
+  elements.forEach(el => {
+    const original = el.dataset.original || el.innerText;
+    el.dataset.original = original;
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*()1234567890";
+    let iter = 0;
+    const interval = setInterval(() => {
+      el.innerText = original.split('').map((c, i) => {
+        if(c === ' ') return ' ';
+        if(i < iter) return original[i];
+        return chars[Math.floor(Math.random() * chars.length)];
+      }).join('');
+      iter += 0.5;
+      if(iter >= original.length) clearInterval(interval);
+    }, 40);
+  });
+}
+
+/* ════════════════════════════════════════════════════════════
+   THEME TOGGLE
+   ════════════════════════════════════════════════════════════ */
+function initThemeToggle() {
+  const btn = document.getElementById('theme-toggle');
+  if(!btn) return;
+  btn.addEventListener('click', () => {
+    document.body.classList.toggle('luxury-dark');
+    btn.style.background = document.body.classList.contains('luxury-dark') ? 'var(--gold)' : 'transparent';
+    btn.style.color = document.body.classList.contains('luxury-dark') ? 'var(--charcoal)' : 'var(--gold)';
+  });
+}
+
+/* ════════════════════════════════════════════════════════════
+   CURSOR MAGNÉTICO SETUP
+   ════════════════════════════════════════════════════════════ */
+function initCursor() {
+  if (window.matchMedia("(pointer: coarse)").matches) return; // Ignora em telas touch
+  
+  const cursorDot = document.createElement('div');
+  cursorDot.className = 'cursor-dot';
+  const cursorOutline = document.createElement('div');
+  cursorOutline.className = 'cursor-outline';
+  document.body.appendChild(cursorDot);
+  document.body.appendChild(cursorOutline);
+
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let outlineX = mouseX;
+  let outlineY = mouseY;
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursorDot.style.left = `${mouseX}px`;
+    cursorDot.style.top = `${mouseY}px`;
+  });
+
+  function animateCursor() {
+    outlineX += (mouseX - outlineX) * 0.15;
+    outlineY += (mouseY - outlineY) * 0.15;
+    cursorOutline.style.left = `${outlineX}px`;
+    cursorOutline.style.top = `${outlineY}px`;
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  // Hover effect nos elementos interativos
+  const interactives = document.querySelectorAll('button, .fact-card, .case-frame, .measure-item, .solution-card, .gravity-row, .debate-side');
+  interactives.forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursorOutline.classList.add('expand');
+      cursorDot.classList.add('expand');
+    });
+    el.addEventListener('mouseleave', () => {
+      cursorOutline.classList.remove('expand');
+      cursorDot.classList.remove('expand');
+    });
+  });
+}
+
+/* ════════════════════════════════════════════════════════════
+   EFEITO 3D TILT NOS CARDS
+   ════════════════════════════════════════════════════════════ */
+function initTilt() {
+  if (window.matchMedia("(pointer: coarse)").matches) return;
+  const cards = document.querySelectorAll('.fact-card, .case-frame, .measure-item, .solution-card');
+  cards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -6;
+      const rotateY = ((x - centerX) / centerX) * 6;
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
+
+/* ════════════════════════════════════════════════════════════
+   CINEMATIC FOCUS
+   ════════════════════════════════════════════════════════════ */
+function initCinematicFocus() {
+  const focusElements = document.querySelectorAll('.case-frame, .fact-card, blockquote.pull');
+  focusElements.forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      el.classList.add('focus-target');
+      const slide = el.closest('.slide');
+      slide.querySelectorAll('h1, h2, p, .image-frame, .network-svg, .fact-card, .case-frame, blockquote, .stat-big, .debate-side').forEach(sibling => {
+        if (sibling !== el && !el.contains(sibling)) sibling.classList.add('focus-dim');
+      });
+    });
+    el.addEventListener('mouseleave', () => {
+      el.classList.remove('focus-target');
+      const slide = el.closest('.slide');
+      slide.querySelectorAll('.focus-dim').forEach(sibling => sibling.classList.remove('focus-dim'));
+    });
+  });
+}
+
+/* ════════════════════════════════════════════════════════════
+   BALANÇA INTERATIVA
+   ════════════════════════════════════════════════════════════ */
+function initInteractiveScale() {
+  const proCard = document.querySelector('.debate-side.pro');
+  const conCard = document.querySelector('.debate-side.con');
+  const scaleImg = document.querySelector('.scale-img');
+  
+  if(proCard && conCard && scaleImg) {
+    proCard.addEventListener('mouseenter', () => {
+      scaleImg.style.animation = 'none';
+      scaleImg.style.transform = 'scale(1) rotate(-10deg)';
+      scaleImg.style.transition = 'transform 0.6s cubic-bezier(.34,1.2,.64,1)';
+    });
+    proCard.addEventListener('mouseleave', () => {
+      scaleImg.style.transform = '';
+      setTimeout(() => { if(!scaleImg.style.transform) scaleImg.style.animation = ''; }, 600);
+    });
+
+    conCard.addEventListener('mouseenter', () => {
+      scaleImg.style.animation = 'none';
+      scaleImg.style.transform = 'scale(1) rotate(10deg)';
+      scaleImg.style.transition = 'transform 0.6s cubic-bezier(.34,1.2,.64,1)';
+    });
+    conCard.addEventListener('mouseleave', () => {
+      scaleImg.style.transform = '';
+      setTimeout(() => { if(!scaleImg.style.transform) scaleImg.style.animation = ''; }, 600);
+    });
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   HIGHLIGHTER (MARCA-TEXTO PERSISTENTE)
+   ════════════════════════════════════════════════════════════ */
+function initHighlighter() {
+  document.addEventListener('mouseup', () => {
+    const selection = window.getSelection();
+    if (!selection.isCollapsed && selection.toString().trim().length > 3) {
+      try {
+        const range = selection.getRangeAt(0);
+        const mark = document.createElement('mark');
+        mark.className = 'custom-highlight';
+        range.surroundContents(mark);
+        selection.removeAllRanges();
+      } catch (err) {
+        // Falha silenciada se a seleção cruzar blocos HTML complexos
+      }
+    }
+  });
+}
+
+function initDeck(){
+  slides = document.querySelectorAll('.slide');
+  totalSlides = slides.length;
+  totEl.textContent = totalSlides;
+  if(slides[0]){
+    slides[0].classList.add('active');
+    activateSlide(slides[0]);
+    progEl.style.width = (1/totalSlides*100) + '%';
+  }
+
+  // Build Constellation Nav
+  const constNav = document.getElementById('const-nav');
+  if(constNav) {
+    for(let i=0; i<totalSlides; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'const-dot';
+      if(i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => go(i));
+      constNav.appendChild(dot);
+    }
+  }
+  document.getElementById('next').addEventListener('click',()=>go(idx+1));
+  document.getElementById('prev').addEventListener('click',()=>go(idx-1));
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(idx+1);}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(idx-1);}
+    if(e.key==='Home') go(0);
+    if(e.key==='End') go(totalSlides-1);
+    if(e.key==='Escape') go(0);
+  });
+  let touchX = null;
+  document.addEventListener('touchstart',e=>{touchX = e.touches[0].clientX;});
+  document.addEventListener('touchend',e=>{
+    if(touchX===null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if(Math.abs(dx)>50) go(dx<0 ? idx+1 : idx-1);
+    touchX = null;
+  });
+
+  initCursor();
+  initTilt();
+  initCinematicFocus();
+  initInteractiveScale();
+  initHighlighter();
+  initGlobalMouseFX();
+  initThemeToggle();
+
+  // Navegação por Scroll do Mouse (Wheel) com debounce
+  let isScrolling = false;
+  document.addEventListener('wheel', (e) => {
+    if (isScrolling) return;
+    if (Math.abs(e.deltaY) > 40) {
+      isScrolling = true;
+      if (e.deltaY > 0) go(idx + 1);
+      else go(idx - 1);
+      setTimeout(() => { isScrolling = false; }, 1200); // 1.2s de cooldown para a animação completar
+    }
+  }, { passive: true });
+}
+
+window.initDeck = initDeck;
+</script>
+<script>document.addEventListener("DOMContentLoaded", initDeck);</script>
+</body>
+</html>

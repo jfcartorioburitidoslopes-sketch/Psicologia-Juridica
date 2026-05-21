@@ -1,0 +1,4176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adolescentes e atos infracionais — Direito e Psicologia em ação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,400&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ════════════════════════════════════════════════════════════
+   PALETA — Direito clássico (bordô + dourado patrimonial)
+   ════════════════════════════════════════════════════════════ */
+    :root {
+      --bordeaux: #7B1E1E;
+      --bordeaux-deep: #4A0F0F;
+      --bordeaux-dark: #2C0808;
+      --bordeaux-light: #A04545;
+      --gold: #C9A557;
+      --gold-soft: #E0C988;
+      --gold-bright: #F4D78B;
+      --gold-deep: #8A7236;
+      --cream: #F5EFE6;
+      --cream-warm: #EFE6D6;
+      --paper: #FBF8F1;
+      --ink: #1A1A1A;
+      --charcoal: #2A2624;
+      --slate: #4A4540;
+      --muted: #6B655F;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      user-select: none;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   ESTRUTURA + TRANSIÇÕES ENTRE SLIDES (Anim #1, #2)
+   ════════════════════════════════════════════════════════════ */
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #1b1612 0%, #0d0a08 100%);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+        filter 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+        transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+      overflow: hidden;
+      filter: blur(8px);
+      transform: scale(1.02);
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      z-index: 2;
+      filter: blur(0);
+      transform: scale(1);
+    }
+
+    .slide.leaving {
+      opacity: 0;
+      filter: blur(8px);
+      transform: scale(0.98);
+      z-index: 1;
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1400px;
+      height: 100%;
+      padding: 5vh 6vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   IMAGEM DE FUNDO POR SLIDE
+   ════════════════════════════════════════════════════════════ */
+    .bg-image {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-size: cover;
+      background-position: center;
+      filter: brightness(.35) saturate(.7) sepia(.2);
+      transform: scale(1.08);
+      animation: bgDrift 30s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgDrift {
+      0% {
+        transform: scale(1.08) translate(0, 0);
+      }
+
+      100% {
+        transform: scale(1.12) translate(-15px, -10px);
+      }
+    }
+
+    .bg-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   TIPOGRAFIA
+   ════════════════════════════════════════════════════════════ */
+    .kicker {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2.5vh;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .kicker.dark {
+      color: var(--bordeaux);
+    }
+
+    .kicker::before {
+      content: "";
+      width: 0;
+      height: 1px;
+      background: currentColor;
+      transition: width 1s cubic-bezier(.2, .7, .3, 1) .3s;
+    }
+
+    .slide.active .kicker::before {
+      width: 32px;
+    }
+
+    h1.display {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(44px, 6.4vw, 92px);
+      font-weight: 700;
+      line-height: .98;
+      letter-spacing: -.025em;
+    }
+
+    h1.display em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold-soft);
+    }
+
+    h2.section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 4.8vw, 64px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -.018em;
+      margin-bottom: 2vh;
+    }
+
+    h2.section-title em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .dark-bg h2.section-title em {
+      color: var(--gold-soft);
+    }
+
+    .light-bg h2.section-title em {
+      color: var(--bordeaux);
+    }
+
+    h3.eyebrow {
+      font-family: 'Crimson Pro', serif;
+      font-size: clamp(20px, 2vw, 26px);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold);
+      margin-bottom: 1.5vh;
+    }
+
+    p.lead {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(16px, 1.55vw, 21px);
+      line-height: 1.65;
+      font-weight: 400;
+      max-width: 62ch;
+      color: inherit;
+    }
+
+    p.lead strong {
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .light-bg p.lead strong {
+      color: var(--bordeaux);
+    }
+
+    blockquote.pull {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 2.4vw, 32px);
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: -.005em;
+      max-width: 55ch;
+      position: relative;
+      padding-left: 36px;
+    }
+
+    blockquote.pull::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 3px;
+      height: 0;
+      background: var(--gold);
+      transition: height 1s cubic-bezier(.2, .7, .3, 1) .4s;
+    }
+
+    .slide.active blockquote.pull::before {
+      height: calc(100% - 12px);
+    }
+
+    blockquote.pull cite {
+      display: block;
+      margin-top: 18px;
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: .85;
+    }
+
+    /* Letter reveal — Anim #4 */
+    .letter-reveal {
+      display: inline-block;
+      overflow: hidden;
+    }
+
+    .letter-reveal .word {
+      display: inline-block;
+      overflow: hidden;
+      margin-right: .25em;
+    }
+
+    .letter-reveal .char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(60%) scale(.85);
+      transition: opacity .6s cubic-bezier(.2, .7, .3, 1),
+        transform .8s cubic-bezier(.2, .9, .3, 1);
+    }
+
+    .slide.active .letter-reveal .char {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Word rotation 3D — Anim #5 */
+    .word-flip {
+      display: inline-block;
+      perspective: 1000px;
+    }
+
+    .word-flip .word-3d {
+      display: inline-block;
+      margin-right: .25em;
+      transform: rotateX(90deg);
+      opacity: 0;
+      transition: transform .9s cubic-bezier(.34, 1.2, .64, 1),
+        opacity .6s ease;
+      transform-origin: center bottom;
+    }
+
+    .slide.active .word-flip .word-3d {
+      transform: rotateX(0);
+      opacity: 1;
+    }
+
+    /* Text highlight wave — Anim #6 */
+    .text-wave {
+      background: linear-gradient(90deg, transparent 0%, transparent 50%, rgba(201, 165, 87, .25) 50%, transparent 100%);
+      background-size: 200% 100%;
+      background-position: 200% 0;
+      transition: background-position 1.6s ease 1s;
+    }
+
+    .slide.active .text-wave {
+      background-position: 0 0;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   FUNDOS — gradientes animados + overlay
+   ════════════════════════════════════════════════════════════ */
+    .bg-bordeaux .bg-overlay {
+      background: linear-gradient(135deg, rgba(74, 15, 15, .92) 0%, rgba(123, 30, 30, .85) 100%);
+    }
+
+    .bg-charcoal .bg-overlay {
+      background: linear-gradient(135deg, rgba(26, 18, 18, .92) 0%, rgba(42, 38, 36, .88) 100%);
+    }
+
+    .bg-night .bg-overlay {
+      background: linear-gradient(180deg, rgba(14, 11, 9, .94) 0%, rgba(26, 22, 18, .92) 100%);
+    }
+
+    .bg-cream .bg-overlay {
+      background: linear-gradient(135deg, rgba(245, 239, 230, .94) 0%, rgba(239, 230, 214, .92) 100%);
+    }
+
+    .bg-paper .bg-overlay {
+      background: linear-gradient(180deg, rgba(251, 248, 241, .96) 0%, rgba(245, 239, 230, .94) 100%);
+    }
+
+    .bg-bordeaux,
+    .bg-charcoal,
+    .bg-night {
+      color: var(--cream);
+    }
+
+    .bg-cream,
+    .bg-paper {
+      color: var(--ink);
+    }
+
+    .dark-bg {
+      color: var(--cream);
+    }
+
+    .light-bg {
+      color: var(--ink);
+    }
+
+    /* Gradiente respirando — Anim #17 */
+    @keyframes gradientShift {
+
+      0%,
+      100% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    .bg-bordeaux .bg-overlay,
+    .bg-charcoal .bg-overlay {
+      background-size: 200% 200%;
+      animation: gradientShift 12s ease-in-out infinite;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   TEXTURAS / PADRÕES
+   ════════════════════════════════════════════════════════════ */
+    .texture-grain::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .04) 1px, transparent 0);
+      background-size: 24px 24px;
+      opacity: .6;
+    }
+
+    .texture-paper::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 25% 30%, rgba(123, 30, 30, .05) 0%, transparent 50%),
+        radial-gradient(circle at 75% 70%, rgba(201, 165, 87, .06) 0%, transparent 50%);
+    }
+
+    .texture-lines::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: repeating-linear-gradient(135deg,
+          transparent 0, transparent 80px,
+          rgba(201, 165, 87, .03) 80px, rgba(201, 165, 87, .03) 81px);
+    }
+
+    /* Ornamentos cantos */
+    .ornament-corner-tl,
+    .ornament-corner-br {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1s ease .5s;
+    }
+
+    .slide.active .ornament-corner-tl,
+    .slide.active .ornament-corner-br {
+      opacity: .4;
+    }
+
+    .ornament-corner-tl {
+      top: 32px;
+      left: 32px;
+      border-top: 1px solid var(--gold);
+      border-left: 1px solid var(--gold);
+    }
+
+    .ornament-corner-br {
+      bottom: 32px;
+      right: 32px;
+      border-bottom: 1px solid var(--gold);
+      border-right: 1px solid var(--gold);
+    }
+
+    /* Linha dourada divisora — Anim #15 (SVG line drawing) */
+    .gold-divider {
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 2vh 0;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 1.1s cubic-bezier(.2, .7, .3, 1) .3s;
+    }
+
+    .slide.active .gold-divider {
+      transform: scaleX(1);
+    }
+
+    .gold-divider.center {
+      margin: 2vh auto;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   ANIMAÇÕES BASE
+   ════════════════════════════════════════════════════════════ */
+    .anim {
+      opacity: 0;
+      transition: all .9s cubic-bezier(.2, .7, .3, 1);
+    }
+
+    .slide.active .anim {
+      opacity: 1;
+    }
+
+    .anim.rise {
+      transform: translateY(40px);
+    }
+
+    .slide.active .anim.rise {
+      transform: translateY(0);
+    }
+
+    .anim.fade-up {
+      transform: translateY(20px);
+    }
+
+    .slide.active .anim.fade-up {
+      transform: translateY(0);
+    }
+
+    .anim.slide-left {
+      transform: translateX(-50px);
+    }
+
+    .slide.active .anim.slide-left {
+      transform: translateX(0);
+    }
+
+    .anim.slide-right {
+      transform: translateX(50px);
+    }
+
+    .slide.active .anim.slide-right {
+      transform: translateX(0);
+    }
+
+    .anim.reveal {
+      clip-path: inset(0 100% 0 0);
+      opacity: 1;
+      transition: clip-path 1.4s cubic-bezier(.7, 0, .3, 1);
+    }
+
+    .slide.active .anim.reveal {
+      clip-path: inset(0 0 0 0);
+    }
+
+    .anim.zoom {
+      transform: scale(.88);
+    }
+
+    .slide.active .anim.zoom {
+      transform: scale(1);
+    }
+
+    .anim.flip-x {
+      transform: perspective(800px) rotateX(60deg);
+      transform-origin: bottom;
+    }
+
+    .slide.active .anim.flip-x {
+      transform: perspective(800px) rotateX(0);
+    }
+
+    .d1 {
+      transition-delay: .15s;
+    }
+
+    .d2 {
+      transition-delay: .30s;
+    }
+
+    .d3 {
+      transition-delay: .45s;
+    }
+
+    .d4 {
+      transition-delay: .60s;
+    }
+
+    .d5 {
+      transition-delay: .75s;
+    }
+
+    .d6 {
+      transition-delay: .90s;
+    }
+
+    .d7 {
+      transition-delay: 1.05s;
+    }
+
+    .d8 {
+      transition-delay: 1.20s;
+    }
+
+    .d9 {
+      transition-delay: 1.35s;
+    }
+
+    /* Pulse refinado / Glow breathing — Anim #28 */
+    @keyframes softPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(201, 165, 87, .5);
+      }
+
+      50% {
+        box-shadow: 0 0 0 18px rgba(201, 165, 87, 0);
+      }
+    }
+
+    .pulse-ring {
+      animation: softPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes glowBreathe {
+
+      0%,
+      100% {
+        box-shadow: 0 0 20px rgba(201, 165, 87, .25);
+      }
+
+      50% {
+        box-shadow: 0 0 50px rgba(201, 165, 87, .55);
+      }
+    }
+
+    .glow-breathe {
+      animation: glowBreathe 4s ease-in-out infinite;
+    }
+
+    /* Float */
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .float {
+      animation: float 5s ease-in-out infinite;
+    }
+
+    /* Rotação contínua sutil — Anim #16 */
+    @keyframes slowRotate {
+      from {
+        transform: rotate(0);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .slow-rotate {
+      animation: slowRotate 40s linear infinite;
+    }
+
+    /* Particle dust — Anim #3 */
+    .dust-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .dust-particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(201, 165, 87, .5);
+      animation: dustFloat linear infinite;
+    }
+
+    @keyframes dustFloat {
+      0% {
+        transform: translateY(110vh) translateX(0) rotate(0);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      90% {
+        opacity: .6;
+      }
+
+      100% {
+        transform: translateY(-20vh) translateX(30px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   IMAGENS — frames editoriais
+   ════════════════════════════════════════════════════════════ */
+    .image-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+    }
+
+    .image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(.6) contrast(1.05) brightness(.85) blur(20px);
+      transform: scale(1.15);
+      transition: filter 1.6s cubic-bezier(.4, 0, .2, 1),
+        transform 2s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .slide.active .image-frame img {
+      filter: saturate(.85) contrast(1.05) brightness(1) blur(0);
+      transform: scale(1);
+    }
+
+    .image-frame.duotone img {
+      filter: grayscale(.45) contrast(1.12) sepia(.28) brightness(.85) blur(20px);
+    }
+
+    .slide.active .image-frame.duotone img {
+      filter: grayscale(.45) contrast(1.12) sepia(.28) brightness(1) blur(0);
+    }
+
+    .image-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(26, 18, 18, 0) 50%, rgba(26, 18, 18, .6) 100%);
+      pointer-events: none;
+    }
+
+    .image-frame.gold-border {
+      border: 1px solid rgba(201, 165, 87, .3);
+    }
+
+    .image-frame.gold-border::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      width: 24px;
+      height: 24px;
+      border-top: 2px solid var(--gold);
+      border-left: 2px solid var(--gold);
+      z-index: 3;
+      opacity: 0;
+      transition: opacity 1s ease 1.2s;
+    }
+
+    .slide.active .image-frame.gold-border::before {
+      opacity: 1;
+    }
+
+    /* Imagem com parallax interno suave — Anim #12 */
+    .image-frame.parallax img {
+      animation: parallaxShift 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes parallaxShift {
+      0% {
+        transform: scale(1) translateY(0);
+      }
+
+      100% {
+        transform: scale(1.04) translateY(-15px);
+      }
+    }
+
+    /* Image overlay sweep — Anim #14 */
+    .image-frame.sweep::after {
+      background: linear-gradient(180deg, rgba(26, 18, 18, 0) 50%, rgba(26, 18, 18, .6) 100%),
+        linear-gradient(120deg, transparent 30%, rgba(201, 165, 87, .25) 50%, transparent 70%);
+      background-size: 100% 100%, 300% 100%;
+      background-position: 0 0, -200% 0;
+      transition: background-position 0s;
+    }
+
+    .slide.active .image-frame.sweep::after {
+      background-position: 0 0, 200% 0;
+      transition: background-position 1.6s cubic-bezier(.4, 0, .2, 1) .6s;
+    }
+
+    /* Corner clip reveal — Anim #13 */
+    .image-frame.clip-reveal {
+      clip-path: polygon(0 0, 0 0, 0 0, 0 0);
+      transition: clip-path 1.4s cubic-bezier(.7, 0, .3, 1) .4s;
+    }
+
+    .slide.active .image-frame.clip-reveal {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   LAYOUTS
+   ════════════════════════════════════════════════════════════ */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6vw;
+      align-items: center;
+      width: 100%;
+    }
+
+    .two-col.lean-left {
+      grid-template-columns: 1.3fr 1fr;
+    }
+
+    .two-col.lean-right {
+      grid-template-columns: 1fr 1.3fr;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5vw;
+      width: 100%;
+    }
+
+    .center-stack {
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   CAPA — elementos especiais
+   ════════════════════════════════════════════════════════════ */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      gap: 6vw;
+    }
+
+    .cover-image-wrap {
+      position: relative;
+      height: 75vh;
+      width: 100%;
+    }
+
+    .cover-image-wrap .image-frame {
+      position: absolute;
+      inset: 0;
+    }
+
+    .cover-meta {
+      position: absolute;
+      bottom: -30px;
+      left: -30px;
+      background: var(--gold);
+      color: var(--charcoal);
+      padding: 18px 24px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+      z-index: 4;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .5);
+      max-width: 280px;
+      line-height: 1.4;
+      transform: translateY(30px);
+      opacity: 0;
+      transition: all .9s cubic-bezier(.34, 1.2, .64, 1) 1s;
+    }
+
+    .slide.active .cover-meta {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .cover-seal {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: var(--bordeaux);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      border: 2px solid var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      text-align: center;
+      z-index: 4;
+      line-height: 1.3;
+      padding: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+      animation: slowRotate 60s linear infinite reverse;
+    }
+
+    .cover-seal-inner {
+      animation: slowRotate 60s linear infinite;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   ESCALA DE GRAVIDADE (Slide 5)
+   ════════════════════════════════════════════════════════════ */
+    .gravity-scale {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 3vh;
+    }
+
+    .gravity-row {
+      display: grid;
+      grid-template-columns: 130px 1fr auto;
+      align-items: center;
+      gap: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 255, 255, .5);
+      border-left: 5px solid currentColor;
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateX(-30px) scaleY(.7);
+      transition: opacity .8s ease, transform 1s cubic-bezier(.34, 1.2, .64, 1);
+    }
+
+    .gravity-row::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, currentColor 0%, transparent 100%);
+      opacity: .12;
+      transform: translateX(-100%);
+      transition: transform 1.4s cubic-bezier(.4, 0, .2, 1) .4s;
+    }
+
+    .slide.active .gravity-row {
+      opacity: 1;
+      transform: translateX(0) scaleY(1);
+    }
+
+    .slide.active .gravity-row::before {
+      transform: translateX(0);
+    }
+
+    .slide.active .gravity-row:nth-child(1) {
+      transition-delay: .4s;
+    }
+
+    .slide.active .gravity-row:nth-child(2) {
+      transition-delay: .65s;
+    }
+
+    .slide.active .gravity-row:nth-child(3) {
+      transition-delay: .9s;
+    }
+
+    .gravity-row.low {
+      color: #5C7A3E;
+      background: rgba(180, 200, 150, .25);
+    }
+
+    .gravity-row.mid {
+      color: #A8741A;
+      background: rgba(220, 180, 120, .25);
+    }
+
+    .gravity-row.high {
+      color: var(--bordeaux);
+      background: rgba(180, 80, 80, .18);
+    }
+
+    .slide.active .gravity-row.high {
+      animation: glowBreathe 3s ease-in-out infinite 1.8s;
+    }
+
+    .gravity-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    .gravity-desc {
+      font-size: 16px;
+      color: var(--ink);
+      line-height: 1.4;
+      position: relative;
+      z-index: 1;
+    }
+
+    .gravity-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      color: currentColor;
+    }
+
+    .slide.active .gravity-row .gravity-num {
+      animation: dotPulse 1.5s ease-in-out 1.5s 3;
+    }
+
+    @keyframes dotPulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: .5;
+        transform: scale(1.2);
+      }
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   MEDIDAS — escada (Slide 6)
+   ════════════════════════════════════════════════════════════ */
+    .measures-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 3vh;
+    }
+
+    .measure-item {
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      gap: 20px;
+      align-items: center;
+      padding: 18px 26px;
+      background: #fff;
+      border-radius: 2px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, .06);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .7s ease, transform .7s cubic-bezier(.34, 1.2, .64, 1),
+        box-shadow .4s ease;
+    }
+
+    .measure-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 4px;
+      height: 0;
+      background: var(--gold);
+      transition: height .8s cubic-bezier(.4, 0, .2, 1) .3s;
+    }
+
+    .measure-item:hover {
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .12);
+      transform: translateY(-3px);
+    }
+
+    .slide.active .measure-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide.active .measure-item::before {
+      height: 100%;
+    }
+
+    .slide.active .measure-item:nth-child(1) {
+      transition-delay: .4s;
+    }
+
+    .slide.active .measure-item:nth-child(2) {
+      transition-delay: .55s;
+    }
+
+    .slide.active .measure-item:nth-child(3) {
+      transition-delay: .7s;
+    }
+
+    .slide.active .measure-item:nth-child(4) {
+      transition-delay: .85s;
+    }
+
+    .slide.active .measure-item:nth-child(5) {
+      transition-delay: 1.0s;
+    }
+
+    .measure-item:last-child {
+      background: #FBF5F5;
+    }
+
+    .measure-item:last-child::before {
+      background: var(--bordeaux);
+    }
+
+    .slide.active .measure-item:last-child {
+      animation: glowBreathe 3.5s ease-in-out infinite 2s;
+    }
+
+    .measure-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--gold);
+      transition: transform .4s ease;
+    }
+
+    .measure-item:hover .measure-num {
+      transform: scale(1.15);
+    }
+
+    .measure-item:last-child .measure-num {
+      color: var(--bordeaux);
+    }
+
+    .measure-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .measure-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .measure-tag {
+      font-size: 11px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   CASE FRAMES / CARDS
+   ════════════════════════════════════════════════════════════ */
+    .case-frame {
+      background: rgba(245, 239, 230, .05);
+      border: 1px solid rgba(201, 165, 87, .2);
+      border-radius: 2px;
+      padding: 32px 36px;
+      position: relative;
+      transition: background .4s ease, border-color .4s ease;
+    }
+
+    .case-frame:hover {
+      background: rgba(245, 239, 230, .08);
+      border-color: rgba(201, 165, 87, .35);
+    }
+
+    .case-frame::before,
+    .case-frame::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 0;
+      transition: width .6s cubic-bezier(.4, 0, .2, 1) .5s, height .6s cubic-bezier(.4, 0, .2, 1) .7s;
+    }
+
+    .case-frame::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid var(--gold);
+      border-left: 2px solid var(--gold);
+    }
+
+    .case-frame::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid var(--gold);
+      border-right: 2px solid var(--gold);
+    }
+
+    .slide.active .case-frame::before {
+      width: 24px;
+      height: 24px;
+    }
+
+    .slide.active .case-frame::after {
+      width: 24px;
+      height: 24px;
+    }
+
+    .case-tag {
+      display: inline-block;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 13px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .fact-card {
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(201, 165, 87, .15);
+      padding: 24px 26px;
+      border-radius: 2px;
+      backdrop-filter: blur(6px);
+      position: relative;
+      overflow: hidden;
+      transition: background .4s ease, transform .4s ease;
+    }
+
+    .fact-card:hover {
+      background: rgba(255, 255, 255, .08);
+      transform: translateY(-4px);
+    }
+
+    .fact-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent 30%, rgba(201, 165, 87, .15) 50%, transparent 70%);
+      transition: left 0s;
+    }
+
+    .slide.active .fact-card::before {
+      left: 200%;
+      transition: left 1.8s cubic-bezier(.4, 0, .2, 1) 1s;
+    }
+
+    .fact-card-label {
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .fact-card-content {
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   STAT BIG (números grandes)
+   ════════════════════════════════════════════════════════════ */
+    .stat-big {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(60px, 7vw, 108px);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--gold);
+      letter-spacing: -.03em;
+      position: relative;
+    }
+
+    .stat-big.glow-num {
+      filter: drop-shadow(0 0 20px rgba(201, 165, 87, .4));
+    }
+
+    .stat-label {
+      font-size: 13px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: .7;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    /* Odometer counter (JS injeta dígitos) */
+    .odometer {
+      display: inline-flex;
+      overflow: hidden;
+    }
+
+    .odometer-digit {
+      display: inline-block;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   REDE DE FATORES (Slide 4)
+   ════════════════════════════════════════════════════════════ */
+    .network-svg {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+    }
+
+    .network-svg .net-line {
+      stroke-dasharray: 600;
+      stroke-dashoffset: 600;
+      transition: stroke-dashoffset 1.6s cubic-bezier(.2, .7, .3, 1);
+    }
+
+    .slide.active .network-svg .net-line {
+      stroke-dashoffset: 0;
+      animation: linePulseFlow 12s linear infinite 1.8s;
+    }
+
+    @keyframes linePulseFlow {
+      0% {
+        stroke-dasharray: 4, 8;
+        stroke-dashoffset: 120;
+      }
+      100% {
+        stroke-dasharray: 4, 8;
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .slide.active .network-svg .net-line.l1 {
+      transition-delay: .5s;
+    }
+
+    .slide.active .network-svg .net-line.l2 {
+      transition-delay: .65s;
+    }
+
+    .slide.active .network-svg .net-line.l3 {
+      transition-delay: .8s;
+    }
+
+    .slide.active .network-svg .net-line.l4 {
+      transition-delay: .95s;
+    }
+
+    .slide.active .network-svg .net-line.l5 {
+      transition-delay: 1.1s;
+    }
+
+    .slide.active .network-svg .net-line.l6 {
+      transition-delay: 1.25s;
+    }
+
+    .network-svg .node-circle {
+      opacity: 0;
+      transform-origin: center;
+      transform: scale(.2) rotate(-180deg);
+      transition: transform .9s cubic-bezier(.34, 1.56, .64, 1), opacity .7s ease, fill .3s ease;
+    }
+
+    .slide.active .network-svg .node-circle {
+      opacity: 1;
+      transform: scale(1) rotate(0);
+    }
+
+    .slide.active .network-svg .node-circle.center {
+      transition-delay: .3s;
+    }
+
+    .slide.active .network-svg .node-circle.n1 {
+      transition-delay: 1.2s;
+    }
+
+    .slide.active .network-svg .node-circle.n2 {
+      transition-delay: 1.35s;
+    }
+
+    .slide.active .network-svg .node-circle.n3 {
+      transition-delay: 1.5s;
+    }
+
+    .slide.active .network-svg .node-circle.n4 {
+      transition-delay: 1.65s;
+    }
+
+    .slide.active .network-svg .node-circle.n5 {
+      transition-delay: 1.8s;
+    }
+
+    .slide.active .network-svg .node-circle.n6 {
+      transition-delay: 1.95s;
+    }
+
+    .network-svg text {
+      opacity: 0;
+      transition: opacity .5s ease;
+    }
+
+    .slide.active .network-svg text.center-text {
+      opacity: 1;
+      transition-delay: .6s;
+    }
+
+    .slide.active .network-svg text.t1 {
+      opacity: 1;
+      transition-delay: 1.4s;
+    }
+
+    .slide.active .network-svg text.t2 {
+      opacity: 1;
+      transition-delay: 1.55s;
+    }
+
+    .slide.active .network-svg text.t3 {
+      opacity: 1;
+      transition-delay: 1.7s;
+    }
+
+    .slide.active .network-svg text.t4 {
+      opacity: 1;
+      transition-delay: 1.85s;
+    }
+
+    .slide.active .network-svg text.t5 {
+      opacity: 1;
+      transition-delay: 2.0s;
+    }
+
+    .slide.active .network-svg text.t6 {
+      opacity: 1;
+      transition-delay: 2.15s;
+    }
+
+    /* Pulse central da rede */
+    .network-svg .center-glow {
+      animation: centerPulse 3.5s ease-in-out infinite 2.2s;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+
+    @keyframes centerPulse {
+      0%,
+      100% {
+        opacity: .3;
+        r: 90;
+      }
+      50% {
+        opacity: .6;
+        r: 105;
+      }
+    }
+
+    /* Constellation floating effects */
+    .slide.active .network-svg .node-circle.n1,
+    .slide.active .network-svg text.t1 {
+      animation: netFloat1 6s ease-in-out infinite 2.5s;
+    }
+    .slide.active .network-svg .node-circle.n2,
+    .slide.active .network-svg text.t2 {
+      animation: netFloat2 7s ease-in-out infinite 2.5s;
+    }
+    .slide.active .network-svg .node-circle.n3,
+    .slide.active .network-svg text.t3 {
+      animation: netFloat3 6.5s ease-in-out infinite 2.5s;
+    }
+    .slide.active .network-svg .node-circle.n4,
+    .slide.active .network-svg text.t4 {
+      animation: netFloat1 7.5s ease-in-out infinite 2.5s;
+    }
+    .slide.active .network-svg .node-circle.n5,
+    .slide.active .network-svg text.t5 {
+      animation: netFloat2 5.5s ease-in-out infinite 2.5s;
+    }
+    .slide.active .network-svg .node-circle.n6,
+    .slide.active .network-svg text.t6 {
+      animation: netFloat3 8s ease-in-out infinite 2.5s;
+    }
+
+    @keyframes netFloat1 {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px) translateX(2px); }
+    }
+    @keyframes netFloat2 {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(3px) translateX(-3px); }
+    }
+    @keyframes netFloat3 {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px) translateX(-4px); }
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   BALANÇA REALISTA (Slide 11) — imagem real animada
+   ════════════════════════════════════════════════════════════ */
+    .scale-wrap {
+      position: relative;
+      width: 280px;
+      height: 300px;
+      margin: 2vh auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scale-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -20px;
+      background: radial-gradient(circle, rgba(201, 165, 87, .18) 0%, transparent 65%);
+      z-index: 0;
+      animation: scaleGlow 4s ease-in-out infinite;
+    }
+
+    @keyframes scaleGlow {
+
+      0%,
+      100% {
+        opacity: .5;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.08);
+      }
+    }
+
+    .scale-img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35));
+      opacity: 0;
+      transform: scale(.85) translateY(20px);
+      transition: opacity 1s ease .4s, transform 1.2s cubic-bezier(.34, 1.2, .64, 1) .4s, filter 0.5s ease;
+      transform-origin: 50% 18%;
+    }
+
+    .slide.active .scale-img {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      animation: scaleSwing 6s cubic-bezier(.4, 0, .6, 1) infinite 2s;
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.6s ease;
+    }
+
+    .slide.active .scale-img.tilt-left {
+      transform: scale(1) translateY(0) rotate(-12deg);
+      filter: drop-shadow(-8px 16px 20px rgba(0, 0, 0, .4));
+      animation: none;
+    }
+
+    .slide.active .scale-img.tilt-right {
+      transform: scale(1) translateY(0) rotate(12deg);
+      filter: drop-shadow(8px 16px 20px rgba(0, 0, 0, .4));
+      animation: none;
+    }
+
+    @keyframes scaleSwing {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      15% {
+        transform: rotate(-4deg);
+      }
+
+      35% {
+        transform: rotate(3deg);
+      }
+
+      55% {
+        transform: rotate(-1.5deg);
+      }
+
+      75% {
+        transform: rotate(.6deg);
+      }
+
+      100% {
+        transform: rotate(0deg);
+      }
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   DEBATE (Slide 11) — cards laterais
+   ════════════════════════════════════════════════════════════ */
+    .debate-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 40px;
+      align-items: stretch;
+      margin-top: 3vh;
+    }
+
+    .debate-side {
+      background: #fff;
+      padding: 32px;
+      border-radius: 2px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+      border-top: 4px solid currentColor;
+      position: relative;
+      transition: transform .4s ease, box-shadow .4s ease;
+    }
+
+    .debate-side.pro:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 25px 50px rgba(118, 22, 22, 0.2);
+    }
+
+    .debate-side.con:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 25px 50px rgba(62, 92, 62, 0.2);
+    }
+
+    .debate-side.pro {
+      color: var(--bordeaux);
+    }
+
+    .debate-side.con {
+      color: #3E5C3E;
+    }
+
+    .debate-side h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: currentColor;
+      margin-bottom: 14px;
+    }
+
+    .debate-side p {
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .debate-side p+p {
+      margin-top: 10px;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   GRID SOLUÇÕES (Slide 12)
+   ════════════════════════════════════════════════════════════ */
+    .solution-card {
+      border-top: 2px solid var(--gold);
+      padding: 16px 14px 12px;
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 4px;
+      transition: transform .4s cubic-bezier(0.25, 1, 0.5, 1), background-color .4s ease, box-shadow .4s ease;
+    }
+
+    .solution-card:hover {
+      transform: translateY(-8px);
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .solution-card::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold-bright);
+      transition: width 1s cubic-bezier(.4, 0, .2, 1) .5s;
+      box-shadow: 0 0 12px var(--gold);
+    }
+
+    .slide.active .solution-card::before {
+      width: 100%;
+    }
+
+    .solution-num {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 40px;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   PATH FINAL (Slide 13)
+   ════════════════════════════════════════════════════════════ */
+    .path-line {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin: 5vh auto;
+      max-width: 900px;
+    }
+
+    .path-node {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: rgba(201, 165, 87, .12);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 600;
+      font-style: italic;
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+      opacity: 0;
+      scale: 0.2;
+      rotate: -180deg;
+      translate: 0 0;
+      transition: opacity .7s ease, scale .9s cubic-bezier(.34, 1.56, .64, 1), rotate .9s cubic-bezier(.34, 1.56, .64, 1), translate 0.5s ease;
+      box-shadow: 0 0 0 rgba(201, 165, 87, 0);
+    }
+
+    .slide.active .path-node {
+      opacity: 1;
+      scale: 1;
+      rotate: 0deg;
+    }
+
+    .slide.active .path-node:nth-child(1) {
+      transition-delay: .5s;
+      animation: nodeFloatTranslate 4s ease-in-out infinite 1.4s, nodeRipple 3s ease-in-out infinite 0.5s;
+    }
+
+    .slide.active .path-node:nth-child(3) {
+      transition-delay: .85s;
+      animation: nodeFloatTranslate 4s ease-in-out infinite 1.75s, nodeRipple 3s ease-in-out infinite 1.2s;
+    }
+
+    .slide.active .path-node:nth-child(5) {
+      transition-delay: 1.2s;
+      animation: nodeFloatTranslate 4s ease-in-out infinite 2.1s, nodeRipple 3s ease-in-out infinite 1.9s;
+    }
+
+    .slide.active .path-node.final {
+      transition-delay: 1.55s;
+      animation: nodeFloatTranslate 4s ease-in-out infinite 2.45s, glowBreathe 3s ease-in-out infinite 2.5s;
+    }
+
+    @keyframes nodeFloatTranslate {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -6px; }
+    }
+
+    @keyframes nodeRipple {
+      0%, 100% { box-shadow: 0 0 8px rgba(201, 165, 87, 0.2); }
+      50% { box-shadow: 0 0 18px rgba(201, 165, 87, 0.55), 0 0 0 5px rgba(201, 165, 87, 0.12); }
+    }
+
+    .path-node.final {
+      background: var(--gold);
+      color: var(--bordeaux-deep);
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    .path-arrow {
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-bright) 50%, var(--gold) 100%);
+      background-size: 200% 100%;
+      position: relative;
+      opacity: 0;
+      max-width: 120px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: opacity .4s ease, transform .8s cubic-bezier(.4, 0, .2, 1);
+      box-shadow: 0 0 8px rgba(201, 165, 87, 0.4);
+    }
+
+    .slide.active .path-arrow {
+      opacity: .8;
+      transform: scaleX(1);
+      animation: liquidFlow 2s linear infinite;
+    }
+
+    @keyframes liquidFlow {
+      0% { background-position: 200% 0; }
+      100% { background-position: 0 0; }
+    }
+
+    .slide.active .path-arrow:nth-child(2) {
+      transition-delay: 1.0s;
+    }
+
+    .slide.active .path-arrow:nth-child(4) {
+      transition-delay: 1.35s;
+    }
+
+    .slide.active .path-arrow:nth-child(6) {
+      transition-delay: 1.7s;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   CONTROLES + PROGRESSO
+   ════════════════════════════════════════════════════════════ */
+    .controls {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: rgba(26, 18, 18, .92);
+      backdrop-filter: blur(12px);
+      padding: 10px 22px;
+      z-index: 100;
+      color: var(--cream);
+      border: 1px solid rgba(201, 165, 87, .25);
+    }
+
+    .controls button {
+      background: transparent;
+      border: 1px solid rgba(201, 165, 87, .4);
+      color: var(--gold);
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .25s ease;
+      font-family: inherit;
+    }
+
+    .controls button:hover {
+      background: var(--gold);
+      color: var(--charcoal);
+      border-color: var(--gold);
+      transform: scale(1.08);
+    }
+
+    .controls button:active {
+      transform: scale(.92);
+    }
+
+    .counter {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-style: italic;
+      min-width: 80px;
+      text-align: center;
+      color: var(--cream);
+    }
+
+    .counter strong {
+      color: var(--gold);
+      font-weight: 600;
+      font-style: normal;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      background: var(--gold);
+      z-index: 101;
+      transition: width .9s cubic-bezier(.4, 0, .2, 1);
+      box-shadow: 0 0 14px rgba(201, 165, 87, .7);
+    }
+
+    .hint {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      color: rgba(245, 239, 230, .4);
+      letter-spacing: .15em;
+      z-index: 100;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .slide-number {
+      position: absolute;
+      top: 32px;
+      left: 32px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--gold);
+      opacity: .7;
+      letter-spacing: .1em;
+      z-index: 5;
+    }
+
+    .slide-pretitle {
+      position: absolute;
+      bottom: 32px;
+      right: 32px;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--gold);
+      opacity: .5;
+      z-index: 5;
+    }
+
+    /* Responsivo */
+    @media (max-width:980px) {
+
+      .two-col,
+      .two-col.lean-left,
+      .two-col.lean-right,
+      .three-col {
+        grid-template-columns: 1fr;
+        gap: 4vh;
+      }
+
+      .cover-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cover-image-wrap {
+        height: 35vh;
+      }
+
+      .debate-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .scale-wrap {
+        display: none;
+      }
+
+      .slide-inner {
+        padding: 8vh 5vw;
+      }
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   CURSOR MAGNÉTICO & 3D TILT
+   ════════════════════════════════════════════════════════════ */
+    @media (pointer: fine) {
+      body {
+        cursor: none;
+      }
+
+      .cursor-dot,
+      .cursor-outline {
+        position: fixed;
+        top: 0;
+        left: 0;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        z-index: 9999;
+        pointer-events: none;
+      }
+
+      .cursor-dot {
+        width: 6px;
+        height: 6px;
+        background: var(--gold);
+        transition: transform 0.2s ease-out;
+      }
+
+      .cursor-outline {
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(201, 165, 87, .6);
+        transition: width 0.3s cubic-bezier(.2, .7, .3, 1), height 0.3s cubic-bezier(.2, .7, .3, 1), background 0.3s ease;
+      }
+
+      .cursor-outline.expand {
+        width: 56px;
+        height: 56px;
+        background: rgba(201, 165, 87, .15);
+        border-color: var(--gold-bright);
+      }
+
+      .cursor-dot.expand {
+        transform: translate(-50%, -50%) scale(0.5);
+      }
+
+      /* Garantir que os cards tenham transição suave de volta do 3D */
+      .fact-card,
+      .case-frame,
+      .measure-item,
+      .solution-card {
+        transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.4s ease, box-shadow 0.4s ease;
+      }
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   CINEMATIC FOCUS & HIGHLIGHT & GLASS WIPE
+   ════════════════════════════════════════════════════════════ */
+    .focus-dim {
+      filter: blur(5px) opacity(0.3);
+      transition: filter 0.5s ease, opacity 0.5s ease !important;
+    }
+
+    .focus-target {
+      transform: scale(1.03) !important;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(201, 165, 87, 0.2) !important;
+      z-index: 50;
+      position: relative;
+      transition: transform 0.4s ease, box-shadow 0.4s ease !important;
+    }
+
+    ::selection {
+      background: rgba(201, 165, 87, 0.4);
+      color: inherit;
+    }
+
+    mark.custom-highlight {
+      background: transparent;
+      color: inherit;
+      position: relative;
+    }
+
+    mark.custom-highlight::before {
+      content: "";
+      position: absolute;
+      top: 10%;
+      left: -2px;
+      right: -2px;
+      bottom: 10%;
+      background: rgba(201, 165, 87, 0.35);
+      z-index: -1;
+      transform-origin: left;
+      animation: highlightSweep 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes highlightSweep {
+      0% {
+        transform: scaleX(0);
+      }
+
+      100% {
+        transform: scaleX(1);
+      }
+    }
+
+    .glass-wipe {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 100vw;
+      height: 100vh;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.05) 40%, rgba(201, 165, 87, 0.15) 50%, rgba(255, 255, 255, 0.05) 60%, transparent 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 90;
+      pointer-events: none;
+      transition: left 0s;
+    }
+
+    .glass-wipe.wiping {
+      left: 100%;
+      transition: left 1.2s cubic-bezier(0.7, 0, 0.3, 1);
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   ATUALIZAÇÕES (SLIDES 5, 6, 12)
+   ════════════════════════════════════════════════════════════ */
+    /* EQUALIZADOR SLIDE 5 */
+    .gravity-equalizer {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+      max-width: 900px;
+      margin-top: 4vh;
+    }
+
+    .eq-track {
+      position: relative;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.05);
+      border-radius: 4px;
+      overflow: hidden;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      border: 1px solid rgba(201, 165, 87, 0.2);
+    }
+
+    .eq-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      transform-origin: left;
+      transform: scaleX(0);
+      z-index: 1;
+      transition: transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .eq-fill.low {
+      background: linear-gradient(90deg, rgba(140, 165, 120, 0.1), rgba(140, 165, 120, 0.5));
+      transition-delay: 0.2s;
+    }
+
+    .eq-fill.mid {
+      background: linear-gradient(90deg, rgba(201, 165, 87, 0.1), rgba(201, 165, 87, 0.5));
+      transition-delay: 0.4s;
+    }
+
+    .eq-fill.high {
+      background: linear-gradient(90deg, rgba(123, 30, 30, 0.1), rgba(123, 30, 30, 0.6));
+      transition-delay: 0.6s;
+      animation: pulse-danger 3s infinite alternate;
+    }
+
+    .slide.active .eq-fill {
+      transform: scaleX(1);
+    }
+
+    .eq-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      padding: 0 30px;
+      gap: 40px;
+    }
+
+    @keyframes pulse-danger {
+      0% {
+        opacity: 0.8;
+      }
+
+      100% {
+        opacity: 1;
+        box-shadow: inset 0 0 20px rgba(123, 30, 30, 0.5);
+      }
+    }
+
+    /* ESCADA SLIDE 6 */
+    .measures-stairs {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 4vh;
+    }
+
+    .measures-stairs .measure-item {
+      transition: all 0.4s ease;
+      transform: translateX(var(--stair-x, 0));
+    }
+
+    .measures-stairs .measure-item:nth-child(1) {
+      --stair-x: 0%;
+    }
+
+    .measures-stairs .measure-item:nth-child(2) {
+      --stair-x: 4%;
+    }
+
+    .measures-stairs .measure-item:nth-child(3) {
+      --stair-x: 8%;
+    }
+
+    .measures-stairs .measure-item:nth-child(4) {
+      --stair-x: 12%;
+    }
+
+    .measures-stairs .measure-item:nth-child(5) {
+      --stair-x: 16%;
+    }
+
+    .measures-stairs:hover .measure-item {
+      opacity: 0.4;
+      filter: blur(3px);
+    }
+
+    .measures-stairs .measure-item:hover {
+      opacity: 1 !important;
+      filter: blur(0) !important;
+      transform: translateX(var(--stair-x)) scale(1.03) !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      z-index: 10;
+    }
+
+    /* GLASSMORPHISM SLIDE 12 */
+    .solution-card {
+      position: relative;
+      background: rgba(20, 20, 20, 0.4) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(201, 165, 87, 0.2);
+      border-radius: 8px;
+      padding: 30px;
+      overflow: hidden;
+    }
+
+    .solution-card::before {
+      content: "";
+      position: absolute;
+      inset: 0px;
+      border-radius: 8px;
+      background: radial-gradient(circle 250px at var(--mouse-x, -200px) var(--mouse-y, -200px), rgba(201, 165, 87, 0.8), transparent 40%);
+      z-index: -1;
+      pointer-events: none;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      padding: 1px;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   LUXURY FEATURES & TIMELINE ENHANCEMENTS
+   ════════════════════════════════════════════════════════════ */
+    /* Timeline Morphing & Liquid Fill */
+    .path-line {
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .path-node {
+      border-radius: 4px;
+      /* Ato starts square */
+      transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .slide.active .path-node:nth-child(3) {
+      border-radius: 20px;
+    }
+
+    .slide.active .path-node:nth-child(5) {
+      border-radius: 35px;
+    }
+
+    .slide.active .path-node.final {
+      border-radius: 50%;
+      box-shadow: 0 0 30px rgba(201, 165, 87, 0.4);
+    }
+
+    .path-arrow {
+      height: 4px;
+      background: rgba(201, 165, 87, 0.1);
+      overflow: hidden;
+      border-radius: 2px;
+      transition: transform 0.2s ease;
+    }
+
+    .path-arrow:hover {
+      transform: scaleY(3);
+      background: rgba(201, 165, 87, 0.3);
+    }
+
+    .path-arrow::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 10px var(--gold);
+      transform: translateX(-100%);
+      transition: transform 1.2s ease-in-out;
+    }
+
+    .slide.active .path-arrow::after {
+      transform: translateX(0);
+    }
+
+    .slide.active .path-arrow:nth-child(2)::after {
+      transition-delay: 1.0s;
+    }
+
+    .slide.active .path-arrow:nth-child(4)::after {
+      transition-delay: 1.5s;
+    }
+
+    .slide.active .path-arrow:nth-child(6)::after {
+      transition-delay: 2.0s;
+    }
+
+    /* Constellation Nav */
+    .constellation-nav {
+      position: fixed;
+      right: 2.5vw;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      z-index: 101;
+    }
+
+    .const-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(201, 165, 87, 0.3);
+      cursor: pointer;
+      transition: all 0.4s ease;
+      position: relative;
+    }
+
+    .const-dot::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 6px;
+      width: 1px;
+      height: 18px;
+      background: rgba(201, 165, 87, 0.15);
+    }
+
+    .const-dot:last-child::before {
+      display: none;
+    }
+
+    .const-dot.active {
+      background: var(--gold-bright);
+      box-shadow: 0 0 15px var(--gold);
+      transform: scale(1.6);
+    }
+
+    /* Origami Fold Override */
+    .fact-card.anim,
+    .solution-card.anim {
+      transform: perspective(1200px) rotateX(70deg) translateY(40px) !important;
+      transform-origin: top !important;
+      opacity: 0 !important;
+      transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.8s ease !important;
+    }
+
+    .slide.active .fact-card.anim,
+    .slide.active .solution-card.anim {
+      transform: perspective(1200px) rotateX(0deg) translateY(0) !important;
+      opacity: 1 !important;
+    }
+
+    /* Spotlight Overlay */
+    .bg-overlay {
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    .slide.dark-bg .bg-overlay::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle 500px at var(--mouse-x) var(--mouse-y), rgba(201, 165, 87, 0.15), transparent 70%);
+      pointer-events: none;
+      mix-blend-mode: screen;
+      z-index: 2;
+    }
+
+    /* Dark Mode Luxury */
+    body.luxury-dark .light-bg {
+      background: var(--charcoal) !important;
+      color: var(--gold-soft) !important;
+    }
+
+    body.luxury-dark .light-bg .bg-image {
+      filter: brightness(0.2) saturate(0.2) sepia(0.8) !important;
+    }
+
+    body.luxury-dark .light-bg .bg-overlay {
+      background: linear-gradient(135deg, rgba(26, 18, 18, 0.96) 0%, rgba(42, 38, 36, 0.94) 100%) !important;
+    }
+
+    body.luxury-dark .light-bg .measure-item,
+    body.luxury-dark .light-bg .debate-side,
+    body.luxury-dark .light-bg div[style*="background:#fff"] {
+      background: rgba(255, 255, 255, 0.05) !important;
+      color: var(--cream) !important;
+    }
+
+    body.luxury-dark .light-bg .measure-item:last-child {
+      background: rgba(123, 30, 30, 0.2) !important;
+    }
+
+    body.luxury-dark .light-bg h2.section-title,
+    body.luxury-dark .light-bg h3,
+    body.luxury-dark .light-bg p {
+      color: var(--cream) !important;
+    }
+
+    body.luxury-dark .light-bg .measure-title {
+      color: var(--gold-bright) !important;
+    }
+
+    /* Glitch/Decrypt Title */
+    .decrypt {
+      letter-spacing: 0.02em;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       PREMIUM EXPERT SHADING, GLOWS AND LIQUID CONNECTIONS
+       ════════════════════════════════════════════════════════════ */
+    /* Slide 3: Card border-left & text breathing glow */
+    @keyframes glowBorderGold {
+      0%, 100% {
+        border-left-color: var(--gold-deep);
+        box-shadow: 0 12px 36px rgba(0,0,0,.06), -5px 0 15px rgba(201, 165, 87, 0.2);
+      }
+      50% {
+        border-left-color: var(--gold-bright);
+        box-shadow: 0 12px 36px rgba(0,0,0,.06), -12px 0 25px rgba(201, 165, 87, 0.5);
+      }
+    }
+    @keyframes glowBorderBordeaux {
+      0%, 100% {
+        border-left-color: var(--bordeaux);
+        box-shadow: 0 12px 36px rgba(0,0,0,.06), -5px 0 15px rgba(123, 30, 30, 0.2);
+      }
+      50% {
+        border-left-color: var(--bordeaux-light);
+        box-shadow: 0 12px 36px rgba(0,0,0,.06), -12px 0 25px rgba(160, 69, 69, 0.5);
+      }
+    }
+    @keyframes glowTextGold {
+      0%, 100% { text-shadow: 0 0 4px rgba(201, 165, 87, 0.3); }
+      50% { text-shadow: 0 0 16px rgba(244, 215, 139, 0.85), 0 0 2px var(--gold-bright); }
+    }
+    @keyframes glowTextBordeaux {
+      0%, 100% { text-shadow: 0 0 4px rgba(123, 30, 30, 0.3); }
+      50% { text-shadow: 0 0 16px rgba(160, 69, 69, 0.85), 0 0 2px var(--bordeaux-light); }
+    }
+
+    .glow-card-gold {
+      animation: glowBorderGold 3.5s ease-in-out infinite;
+    }
+    .glow-card-bordeaux {
+      animation: glowBorderBordeaux 3.5s ease-in-out infinite;
+    }
+    .glow-text-gold {
+      animation: glowTextGold 3.5s ease-in-out infinite;
+      color: var(--gold-bright) !important;
+    }
+    .glow-text-bordeaux {
+      animation: glowTextBordeaux 3.5s ease-in-out infinite;
+      color: var(--bordeaux-light) !important;
+    }
+
+    /* Slide 4 Neural Network Connections & Breathing */
+    @keyframes linePulseFlowGold {
+      0% {
+        stroke-dasharray: 8, 16;
+        stroke-dashoffset: 240;
+        stroke: var(--gold-bright);
+        filter: drop-shadow(0 0 4px rgba(201, 165, 87, 0.8));
+      }
+      50% {
+        stroke: var(--gold);
+        filter: drop-shadow(0 0 1px rgba(201, 165, 87, 0.2));
+      }
+      100% {
+        stroke-dasharray: 8, 16;
+        stroke-dashoffset: 0;
+        stroke: var(--gold-bright);
+        filter: drop-shadow(0 0 4px rgba(201, 165, 87, 0.8));
+      }
+    }
+    @keyframes linePulseFlowBordeaux {
+      0% {
+        stroke-dasharray: 8, 16;
+        stroke-dashoffset: 240;
+        stroke: var(--bordeaux-light);
+        filter: drop-shadow(0 0 4px rgba(160, 69, 69, 0.8));
+      }
+      50% {
+        stroke: var(--bordeaux);
+        filter: drop-shadow(0 0 1px rgba(123, 30, 30, 0.2));
+      }
+      100% {
+        stroke-dasharray: 8, 16;
+        stroke-dashoffset: 0;
+        stroke: var(--bordeaux-light);
+        filter: drop-shadow(0 0 4px rgba(160, 69, 69, 0.8));
+      }
+    }
+    @keyframes nodeBreatheGold {
+      0%, 100% {
+        filter: drop-shadow(0 0 6px rgba(201, 165, 87, 0.35));
+        fill: rgba(201, 165, 87, 0.15);
+      }
+      50% {
+        filter: drop-shadow(0 0 20px rgba(244, 215, 139, 0.8));
+        fill: rgba(201, 165, 87, 0.35);
+      }
+    }
+    @keyframes nodeBreatheBordeaux {
+      0%, 100% {
+        filter: drop-shadow(0 0 8px rgba(123, 30, 30, 0.5));
+        fill: var(--bordeaux-deep);
+      }
+      50% {
+        filter: drop-shadow(0 0 22px rgba(160, 69, 69, 0.9));
+        fill: var(--bordeaux);
+      }
+    }
+
+    .slide.active .network-svg .net-line.flow-gold {
+      animation: linePulseFlowGold 8s linear infinite;
+    }
+    .slide.active .network-svg .net-line.flow-bordeaux {
+      animation: linePulseFlowBordeaux 8s linear infinite;
+    }
+    .slide.active .network-svg .node-circle.breathe-gold circle {
+      animation: nodeBreatheGold 4s ease-in-out infinite;
+    }
+    .slide.active .network-svg .node-circle.breathe-bordeaux circle {
+      animation: nodeBreatheBordeaux 4s ease-in-out infinite;
+    }
+
+    /* Slide 10: Broken Flicker Connections */
+    @keyframes connectionFlicker {
+      0%, 100% { opacity: 0.12; stroke-dasharray: 2, 8; }
+      12% { opacity: 0.85; stroke-dasharray: 4, 6; }
+      20% { opacity: 0.2; stroke-dasharray: 2, 10; }
+      38% { opacity: 0.95; stroke-dasharray: 5, 5; filter: drop-shadow(0 0 3px rgba(123,30,30,0.6)); }
+      42% { opacity: 0.15; }
+      58% { opacity: 0.8; }
+      70% { opacity: 0.25; }
+      88% { opacity: 0.9; filter: drop-shadow(0 0 4px rgba(201, 165, 87, 0.5)); }
+    }
+    .slide.active .network-svg .net-line.flicker-line {
+      animation: connectionFlicker 3s linear infinite;
+    }
+
+    /* Slide 5: Equalizer Track Shimmer & Springs */
+    @keyframes fillShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .eq-track {
+      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.4s ease, border-color 0.4s ease, opacity 0.4s ease, filter 0.4s ease;
+      cursor: pointer;
+    }
+    .eq-track:hover {
+      transform: scale(1.025);
+      border-color: var(--gold-bright);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+    .eq-fill {
+      transform: none !important;
+      width: 0;
+      background-size: 200% 100% !important;
+      animation: fillShimmer 4s linear infinite !important;
+      transition: width 2s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    .slide.active .eq-fill.low {
+      transform: none !important;
+      width: 30%;
+      transition-delay: 0.3s;
+    }
+    .slide.active .eq-fill.mid {
+      transform: none !important;
+      width: 60%;
+      transition-delay: 0.7s;
+    }
+    .slide.active .eq-fill.high {
+      transform: none !important;
+      width: 100%;
+      transition-delay: 1.1s;
+    }
+    .eq-fill.low {
+      background-image: linear-gradient(90deg, #6D8C55 0%, #6D8C55 35%, #A2C28A 50%, #6D8C55 65%, #6D8C55 100%) !important;
+    }
+    .eq-fill.mid {
+      background-image: linear-gradient(90deg, #C9A557 0%, #C9A557 35%, #F5DCA3 50%, #C9A557 65%, #C9A557 100%) !important;
+    }
+    .eq-fill.high {
+      background-image: linear-gradient(90deg, #7B1E1E 0%, #7B1E1E 35%, #E66565 50%, #7B1E1E 65%, #7B1E1E 100%) !important;
+    }
+    .gravity-equalizer:hover .eq-track:not(:hover) {
+      opacity: 0.35;
+      filter: blur(1.5px);
+      transform: scale(0.975);
+    }
+
+    /* Slide 6: Measure items color-coding & shadows */
+    .measure-item.grad-1::before { background: #6D8C55 !important; }
+    .measure-item.grad-2::before { background: #A88E52 !important; }
+    .measure-item.grad-3::before { background: var(--gold) !important; }
+    .measure-item.grad-4::before { background: #A35338 !important; }
+    .measure-item.grad-5::before { background: var(--bordeaux) !important; }
+
+    .measure-item.grad-1 { border-left: 2px solid rgba(109, 140, 85, 0.1); }
+    .measure-item.grad-2 { border-left: 2px solid rgba(168, 142, 82, 0.1); }
+    .measure-item.grad-3 { border-left: 2px solid rgba(201, 165, 87, 0.1); }
+    .measure-item.grad-4 { border-left: 2px solid rgba(163, 83, 56, 0.1); }
+    .measure-item.grad-5 { border-left: 2px solid rgba(123, 30, 30, 0.1); }
+
+    /* Continuous Illuminated Glowing Borders (Slide 6) */
+    @keyframes borderGlowGrad1 {
+      0%, 100% {
+        border-left-color: rgba(109, 140, 85, 0.4);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, .06), -2px 0 8px rgba(109, 140, 85, 0.15);
+      }
+      50% {
+        border-left-color: #6D8C55;
+        box-shadow: 0 8px 30px rgba(109, 140, 85, 0.18), -6px 0 18px rgba(109, 140, 85, 0.45);
+      }
+    }
+    @keyframes borderGlowGrad2 {
+      0%, 100% {
+        border-left-color: rgba(168, 142, 82, 0.4);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, .06), -2px 0 8px rgba(168, 142, 82, 0.15);
+      }
+      50% {
+        border-left-color: #A88E52;
+        box-shadow: 0 8px 30px rgba(168, 142, 82, 0.18), -6px 0 18px rgba(168, 142, 82, 0.45);
+      }
+    }
+    @keyframes borderGlowGrad3 {
+      0%, 100% {
+        border-left-color: rgba(201, 165, 87, 0.4);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, .06), -2px 0 8px rgba(201, 165, 87, 0.15);
+      }
+      50% {
+        border-left-color: var(--gold);
+        box-shadow: 0 8px 30px rgba(201, 165, 87, 0.18), -6px 0 18px rgba(201, 165, 87, 0.45);
+      }
+    }
+    @keyframes borderGlowGrad4 {
+      0%, 100% {
+        border-left-color: rgba(163, 83, 56, 0.4);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, .06), -2px 0 8px rgba(163, 83, 56, 0.15);
+      }
+      50% {
+        border-left-color: #A35338;
+        box-shadow: 0 8px 30px rgba(163, 83, 56, 0.18), -6px 0 18px rgba(163, 83, 56, 0.45);
+      }
+    }
+    @keyframes borderGlowGrad5 {
+      0%, 100% {
+        border-left-color: rgba(123, 30, 30, 0.4);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, .06), -2px 0 8px rgba(123, 30, 30, 0.18);
+      }
+      50% {
+        border-left-color: var(--bordeaux);
+        box-shadow: 0 8px 30px rgba(123, 30, 30, 0.22), -6px 0 18px rgba(123, 30, 30, 0.55);
+      }
+    }
+
+    .slide.active .measure-item.grad-1 { animation: borderGlowGrad1 4s ease-in-out infinite; }
+    .slide.active .measure-item.grad-2 { animation: borderGlowGrad2 4s ease-in-out infinite 0.25s; }
+    .slide.active .measure-item.grad-3 { animation: borderGlowGrad3 4s ease-in-out infinite 0.5s; }
+    .slide.active .measure-item.grad-4 { animation: borderGlowGrad4 4s ease-in-out infinite 0.75s; }
+    .slide.active .measure-item.grad-5 { animation: borderGlowGrad5 4s ease-in-out infinite 1s; }
+
+    .measure-item.grad-1 .measure-num { color: #6D8C55 !important; }
+    .measure-item.grad-2 .measure-num { color: #A88E52 !important; }
+    .measure-item.grad-3 .measure-num { color: var(--gold) !important; }
+    .measure-item.grad-4 .measure-num { color: #A35338 !important; }
+    .measure-item.grad-5 .measure-num { color: var(--bordeaux) !important; }
+
+    /* Slide 14: credits grid & cards */
+    .credits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px 20px;
+      width: 100%;
+      margin-top: 1vh;
+    }
+    .credit-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(201, 165, 87, 0.15);
+      padding: 12px 16px;
+      border-radius: 4px;
+      backdrop-filter: blur(8px);
+      transition: all 0.4s ease;
+      text-align: center;
+    }
+    .credit-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--gold-bright);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(201, 165, 87, 0.15);
+    }
+    .credit-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--cream);
+      transition: color 0.4s ease;
+    }
+    .credit-card:hover .credit-name {
+      color: var(--gold-bright);
+    }
+    .credit-id {
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-top: 4px;
+    }
+    @media (max-width: 980px) {
+      .credits-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .credit-card {
+        grid-column: span 1 !important;
+      }
+    }
+    @media (max-width: 580px) {
+      .credits-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* SVG Balance Scale Custom Styling */
+    .scale-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+    .interactive-scale-svg {
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.35));
+    }
+    .scale-beam {
+      transform-origin: 150px 70px;
+    }
+    .left-plate {
+      transform-origin: 30px 70px;
+    }
+    .right-plate {
+      transform-origin: 270px 70px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="progress-bar" id="progress" style="opacity:0.2;"></div>
+  <div class="constellation-nav" id="const-nav"></div>
+  <div class="hint">← → para navegar</div>
+
+  <div class="deck" id="deck">
+    <!-- ════════════════════════════════════════════════════════════
+     SLIDE 1 — CAPA
+     ════════════════════════════════════════════════════════════ -->
+    <section class="slide bg-charcoal dark-bg texture-grain" data-slide="1" data-dust="16">
+      <div class="bg-image"
+        style="background-image:url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=1920&q=85');"></div>
+      <div class="bg-overlay"></div>
+      <div class="slide-inner">
+        <div class="cover-grid">
+          <div>
+            <div class="kicker anim fade-up">Estudo Acadêmico · Direito + Psicologia</div>
+            <h1 class="display anim rise d1">
+              <span class="letter-reveal">Adolescentes e</span><br>
+              <em><span class="letter-reveal">atos infracionais</span></em>
+            </h1>
+            <div class="gold-divider"></div>
+            <p class="lead anim fade-up d3"
+              style="font-size:clamp(18px,1.8vw,24px);opacity:.85;margin-top:1vh;font-family:'Cormorant Garamond',serif;font-style:italic;">
+              Responsabilização, proteção e desenvolvimento — quando a lei e a clínica olham para o mesmo sujeito.
+            </p>
+            <div class="anim fade-up d5" style="margin-top:6vh;display:flex;gap:30px;align-items:center;">
+              <div>
+                <div
+                  style="font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:6px;">
+                  Apresentação</div>
+                <div style="font-family:'Playfair Display',serif;font-size:18px;font-style:italic;">13 capítulos · ~30
+                  minutos</div>
+              </div>
+              <div style="width:1px;height:40px;background:var(--gold);opacity:.4;"></div>
+              <div>
+                <div
+                  style="font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:6px;">
+                  Fundamentação</div>
+                <div style="font-family:'Playfair Display',serif;font-size:18px;font-style:italic;">ECA · SINASE ·
+                  Steinberg</div>
+              </div>
+            </div>
+          </div>
+          <div class="cover-image-wrap anim zoom d2">
+            <div class="image-frame gold-border duotone sweep">
+              <img src="https://images.unsplash.com/photo-1589994965851-a8f479c573a9?w=900&q=85"
+                alt="Estátua da justiça segurando balança" />
+            </div>
+            <div class="cover-seal float">
+              <div class="cover-seal-inner">
+                Lei 8.069<br>
+                <span style="font-size:24px;font-style:italic;display:block;margin:4px 0;">ECA</span>
+                1990
+              </div>
+            </div>
+            <div class="cover-meta">
+              "A lei nomeia o ato.<br>A psicologia escuta o sujeito."
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-pretitle">I · Abertura</div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+     SLIDE 2 — PROBLEMA CENTRAL
+     ════════════════════════════════════════════════════════════ -->
+    <section class="slide bg-charcoal dark-bg texture-grain" data-slide="2">
+      <div class="bg-image"
+        style="background-image:url('https://images.unsplash.com/photo-1519750157634-b6d493a0f77c?w=1920&q=85');"></div>
+      <div class="bg-overlay"></div>
+      <div class="slide-inner">
+        <div class="two-col lean-left">
+          <div>
+            <div class="slide-number">02</div>
+            <div class="kicker anim fade-up">O ponto de partida</div>
+            <h2 class="section-title anim rise d1">
+              Punir ou <em>educar</em>?
+            </h2>
+            <div class="gold-divider"></div>
+            <p class="lead anim fade-up d3">
+              A pergunta atravessa toda a discussão sobre infância e juventude no Brasil. Para parte da sociedade, falar
+              em medidas socioeducativas soa como impunidade. Para o ECA, é exatamente o oposto: <strong>responsabilizar
+                sem abrir mão de proteger</strong>.
+            </p>
+            <p class="lead anim fade-up d4" style="margin-top:18px;">
+              O adolescente em conflito com a lei não é um pequeno adulto. É uma pessoa em desenvolvimento — e a
+              resposta jurídica precisa reconhecer isso.
+            </p>
+
+            <div class="anim fade-up d5" style="margin-top:5vh;display:flex;gap:50px;">
+              <div>
+                <div class="stat-big" style="font-size:clamp(38px,4vw,56px);" data-count="228" data-count-delay="800">0
+                </div>
+                <div class="stat-label">CF/88 — inimputabilidade</div>
+              </div>
+              <div>
+                <div class="stat-big" style="font-size:clamp(38px,4vw,56px);" data-count="103" data-count-delay="1000">0
+                </div>
+                <div class="stat-label">ECA — ato infracional</div>
+              </div>
+              <div>
+                <div class="stat-big" style="font-size:clamp(38px,4vw,56px);" data-count="112" data-count-delay="1200">0
+                </div>
+                <div class="stat-label">ECA — medidas</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="anim slide-right d3" style="position:relative;height:65vh;">
+            <div class="image-frame duotone parallax gold-border" style="height:100%;width:100%;">
+              <img src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=900&q=85"
+                alt="Rua urbana brasileira ao entardecer" />
+            </div>
+            <div
+              style="position:absolute;bottom:24px;left:24px;right:24px;color:var(--cream);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;z-index:3;line-height:1.4;">
+              "Toda resposta jurídica nasce de uma escolha sobre o que se vê do sujeito."
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-pretitle">II · Problema</div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+     SLIDE 3 — CONCEITO LEGAL
+     ════════════════════════════════════════════════════════════ -->
+    <section class="slide bg-cream light-bg texture-paper" data-slide="3">
+      <div class="bg-image"
+        style="background-image:url('https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=1920&q=85');filter:brightness(.92) saturate(.4) sepia(.35);">
+      </div>
+      <div class="bg-overlay"></div>
+      <div class="ornament-corner-tl"></div>
+      <div class="ornament-corner-br"></div>
+      <div class="slide-inner">
+        <div class="slide-number" style="color:var(--bordeaux);">03</div>
+        <div class="kicker dark anim fade-up">Estatuto da Criança e do Adolescente · Art. 103 e 104</div>
+        <h2 class="section-title anim rise d1">
+          Conceito <em>legal</em>
+        </h2>
+        <div class="gold-divider"></div>
+
+        <blockquote class="pull anim fade-up d2" style="margin:3vh 0 5vh;max-width:75ch;">
+          "Considera-se ato infracional a conduta descrita como crime ou contravenção penal."
+          <cite>ECA — Art. 103</cite>
+        </blockquote>
+
+        <div class="two-col" style="gap:4vw;">
+          <div class="anim slide-left d3 tilt-card glow-card-gold"
+            style="background:#fff;padding:36px;border-left:5px solid var(--gold-deep);box-shadow:0 12px 36px rgba(0,0,0,.06);">
+            <div
+              style="font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold-deep);font-weight:700;margin-bottom:10px;">
+              Crianças — até 12 anos incompletos</div>
+            <h3
+              style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--ink);margin-bottom:12px;">
+              Medidas <em class="glow-text-gold" style="font-style:italic;font-weight:400;color:var(--gold-deep);">protetivas</em></h3>
+            <p style="font-size:15px;line-height:1.6;color:var(--slate);">
+              Aplicadas pelo Conselho Tutelar (art. 101). Foco no cuidado, encaminhamento familiar e suporte.
+              <strong>Não há pretensão punitiva</strong>.
+            </p>
+          </div>
+          <div class="anim slide-right d4 tilt-card glow-card-bordeaux"
+            style="background:#fff;padding:36px;border-left:5px solid var(--bordeaux);box-shadow:0 12px 36px rgba(0,0,0,.06);">
+            <div
+              style="font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--bordeaux);font-weight:700;margin-bottom:10px;">
+              Adolescentes — 12 a 18 anos</div>
+            <h3
+              style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--ink);margin-bottom:12px;">
+              Medidas <em class="glow-text-bordeaux" style="font-style:italic;font-weight:400;color:var(--bordeaux);">socioeducativas</em></h3>
+            <p style="font-size:15px;line-height:1.6;color:var(--slate);">
+              Penalmente inimputáveis (art. 104 ECA, art. 228 CF), mas <strong>responsabilizáveis</strong>. Devido
+              processo legal, contraditório e ampla defesa garantidos.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-pretitle" style="color:var(--bordeaux);opacity:.4;">III · Conceito</div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+     SLIDE 4 — PSICOLOGIA E DESENVOLVIMENTO
+     ════════════════════════════════════════════════════════════ -->
+    <section class="slide bg-night dark-bg texture-lines" data-slide="4" data-dust="10">
+      <div class="bg-image"
+        style="background-image:url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1920&q=85');filter:brightness(.3) saturate(.4) hue-rotate(-10deg);">
+      </div>
+      <div class="bg-overlay"></div>
+      <div class="slide-inner">
+        <div class="slide-number">04</div>
+        <div class="two-col">
+          <div>
+            <div class="kicker anim fade-up">Sujeito em desenvolvimento</div>
+            <h2 class="section-title anim rise d1">
+              O <em>cérebro</em> que ainda se constrói
+            </h2>
+            <div class="gold-divider"></div>
+
+            <p class="lead anim fade-up d3" style="margin-top:2vh;">
+              O córtex pré-frontal — região responsável pelo controle de impulsos, planejamento e avaliação de risco —
+              só termina de amadurecer por volta dos <strong>25 anos</strong>. Enquanto isso, o sistema de recompensa já
+              está a pleno vapor.
+            </p>
+
+            <blockquote class="pull anim fade-up d4" style="margin-top:3vh;color:var(--cream);">
+              "O cérebro adolescente é como um carro com um bom acelerador, mas freios fracos."
+              <cite>Laurence Steinberg — Temple University</cite>
+            </blockquote>
+
+            <p class="lead anim fade-up d5" style="margin-top:3vh;">
+              Por isso a intervenção precisa <strong>cuidar e responsabilizar ao mesmo tempo</strong>. A neurociência
+              confirma o que o ECA pressupõe: o adolescente é alguém em formação — não um adulto em miniatura.
+            </p>
+          </div>
+
+          <div style="display:flex;justify-content:center;align-items:center;">
+            <svg class="network-svg" viewBox="0 0 560 480" xmlns="http://www.w3.org/2000/svg">
+              <!-- Linhas conectoras -->
+              <g stroke="var(--gold)" stroke-width="1.2" fill="none" opacity=".55">
+                <line class="net-line l1 flow-gold" x1="280" y1="240" x2="100" y2="80" />
+                <line class="net-line l2 flow-gold" x1="280" y1="240" x2="460" y2="80" />
+                <line class="net-line l3 flow-gold" x1="280" y1="240" x2="100" y2="400" />
+                <line class="net-line l4 flow-gold" x1="280" y1="240" x2="460" y2="400" />
+              </g>
+
+              <!-- Halo central -->
+              <circle class="center-glow" cx="280" cy="240" r="95" fill="none" stroke="var(--gold)" stroke-width=".5"
+                opacity=".3" />
+
+              <!-- Nó central -->
+              <g class="node-circle center breathe-bordeaux">
+                <circle cx="280" cy="240" r="85" fill="var(--bordeaux)" stroke="var(--gold)" stroke-width="2" />
+              </g>
+              <text class="center-text" x="280" y="234" text-anchor="middle" fill="var(--cream)"
+                font-family="Playfair Display" font-size="18" font-style="italic" font-weight="600">Adolescente</text>
+              <text class="center-text" x="280" y="256" text-anchor="middle" fill="var(--gold-soft)" font-family="Inter"
+                font-size="9" letter-spacing="2" font-weight="600">EM DESENVOLVIMENTO</text>
+
+              <!-- Nós periféricos -->
+              <g class="node-circle n1 breathe-gold">
+                <circle cx="100" cy="80" r="50" fill="rgba(201,165,87,.15)" stroke="var(--gold)" stroke-width="1" />
+              </g>
+              <text class="t1" x="100" y="76" text-anchor="middle" fill="var(--gold-soft)"
+                font-family="Playfair Display" font-size="15" font-style="italic" font-weight="600">Família</text>
+              <text class="t1" x="100" y="94" text-anchor="middle" fill="var(--cream)" font-family="Inter" font-size="9"
+                opacity=".65">vínculos</text>
+
+              <g class="node-circle n2 breathe-gold">
+                <circle cx="460" cy="80" r="50" fill="rgba(201,165,87,.15)" stroke="var(--gold)" stroke-width="1" />
+              </g>
+              <text class="t2" x="460" y="76" text-anchor="middle" fill="var(--gold-soft)"
+                font-family="Playfair Display" font-size="15" font-style="italic" font-weight="600">Escola</text>
+              <text class="t2" x="460" y="94" text-anchor="middle" fill="var(--cream)" font-family="Inter" font-size="9"
+                opacity=".65">pertencimento</text>
+
+              <g class="node-circle n3 breathe-gold">
+                <circle cx="100" cy="400" r="50" fill="rgba(201,165,87,.15)" stroke="var(--gold)" stroke-width="1" />
+              </g>
+              <text class="t3" x="100" y="396" text-anchor="middle" fill="var(--gold-soft)"
+                font-family="Playfair Display" font-size="15" font-style="italic" font-weight="600">Grupo</text>
+              <text class="t3" x="100" y="414" text-anchor="middle" fill="var(--cream)" font-family="Inter"
+                font-size="9" opacity=".65">pares · identidade</text>
+
+              <g class="node-circle n4 breathe-gold">
+                <circle cx="460" cy="400" r="50" fill="rgba(201,165,87,.15)" stroke="var(--gold)" stroke-width="1" />
+              </g>
+              <text class="t4" x="460" y="396" text-anchor="middle" fill="var(--gold-soft)"
+                font-family="Playfair Display" font-size="15" font-style="italic" font-weight="600">Território</text>
+              <text class="t4" x="460" y="414" text-anchor="middle" fill="var(--cream)" font-family="Inter"
+                font-size="9" opacity=".65">contexto social</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="slide-pretitle">IV · Psicologia</div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+     SLIDE 5 — GRAVIDADE
+     ════════════════════════════════════════════════════════════ -->
+    <section class="slide bg-cream light-bg texture-paper" data-slide="5">
+      <div class="bg-image"
+        style="background-image:url('https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=1920&q=85');filter:brightness(.95) saturate(.3) sepia(.4);">
+      </div>
+      <div class="bg-overlay"></div>
+      <div class="ornament-corner-tl"></div>
+      <div class="slide-inner">
+        <div class="slide-number" style="color:var(--bordeaux);">05</div>
+        <div class="kicker dark anim fade-up">Escala de gravidade</div>
+        <h2 class="section-title anim rise d1">
+          Do leve ao <em>grave</em>
+        </h2>
+        <div class="gold-divider"></div>
+        <p class="lead anim fade-up d2" style="margin-top:2vh;max-width:80ch;">
+          O ECA não escalona o ato infracional por nome — todos recebem a mesma denominação. Mas a <strong>gravidade
+            concreta</strong>, somada ao contexto, orienta a escolha da medida adequada (art. 112, § único).
+        </p>
+
+        <div class="gravity-equalizer anim fade-up d3">
+          <div class="eq-track">
+            <div class="eq-fill low" style="--target-width: 30%;"></div>
+            <div class="eq-content">
+              <span class="gravity-label">Baixo</span>
+              <span class="gravity-desc">Vandalismo, furtos simples, dano patrimonial leve</span>
+            </div>
+          </div>
+          <div class="eq-track">
+            <div class="eq-fill mid" style="--target-width: 60%;"></div>
+            <div class="eq-content">
+              <span class="gravity-label">Médio</span>
+              <span class="gravity-desc">Roubo com ameaça, lesão corporal, agressão física</span>
+            </div>
+          </div>
+          <div class="eq-track">
+            <div class="eq-fill high" style="--target-width: 100%;"></div>
+            <div class="eq-content">
+              <span class="gravity-label">Alto</span>
+              <span class="gravity-desc">Tráfico, uso de arma de fogo, latrocínio, tentativa de homicídio</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="anim fade-up d6"
+          style="margin-top:4vh;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--muted);max-width:70ch;">
+          A gravidade do ato condiciona — mas <em>não determina sozinha</em> — a medida aplicada. A história do
+          adolescente importa tanto quanto o fato.
+        </p>
+      </div>
+      <div class="slide-pretitle" style="color:var(--bordeaux);opacity:.4;">V · Gravidade</div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+     SLIDE 6 — MEDIDAS SOCIOEDUCATIVAS
+     ════════════════════════════════════════════════════════════ -->
+    <section class="slide bg-paper light-bg texture-paper" data-slide="6">
+      <div class="bg-image"
+        style="background-image:url('https://images.unsplash.com/photo-1568667256549-094345857637?w=1920&q=85');filter:brightness(.9) saturate(.35) sepia(.4);">
+      </div>
+      <div class="bg-overlay"></div>
+      <div class="slide-inner">
+        <div class="slide-number" style="color:var(--bordeaux);">06</div>
+        <div class="kicker dark anim fade-up">Estatuto da Criança e do Adolescente · Art. 112</div>
+        <h2 class="section-title anim rise d1">
+          Medidas <em>graduadas</em>
+        </h2>
+        <div class="gold-divider"></div>
+        <p class="lead anim fade-up d2" style="margin-top:1vh;max-width:80ch;">
+          A medida socioeducativa não é castigo. É resposta jurídica com finalidade pedagógica — escolhida a partir da
+          gravidade do ato, do contexto e da capacidade de cumprimento.
+        </p>
+
+        <div class="measures-stairs anim fade-up d3" style="max-width:920px;">
+          <div class="measure-item grad-1">
+            <div class="measure-num">I</div>
+            <div>
+              <div class="measure-title">Advertência</div>
+              <div class="measure-sub">Repreensão verbal pelo juiz, reduzida a termo. Art. 115.</div>
+            </div>
+            <div class="measure-tag">+ Leve</div>
+          </div>
+          <div class="measure-item grad-2">
+            <div class="measure-num">II</div>
+            <div>
+              <div class="measure-title">Reparação do dano</div>
+              <div class="measure-sub">Restituição, ressarcimento ou compensação à vítima. Art. 116.</div>
+            </div>
+            <div class="measure-tag">·</div>
+          </div>
+          <div class="measure-item grad-3">
+            <div class="measure-num">III</div>
+            <div>
+              <div class="measure-title">Prestação de serviços à comunidade</div>
+              <div class="measure-sub">Tarefas gratuitas de interesse geral, até 6 meses. Art. 117.</div>
+            </div>
+            <div class="measure-tag">·</div>
+          </div>
+          <div class="measure-item grad-4">
+            <div class="measure-num">IV</div>
+            <div>
+              <div class="measure-title">Liberdade assistida / Semiliberdade</div>
+              <div class="measure-sub">Acompanhamento por orientador (LA) ou regime de transição (SL). Arts. 118–120.
+              </div>
+            </div>
+            <div class="measure-tag">·</div>
+          </div>
+          <div class="measure-item grad-5">
+            <div class="measure-num">V</div>
+            <div>
+              <div class="measure-title">Internação</div>
+              <div class="measure-sub">Medida excepcional, breve, em estabelecimento educacional. Art. 121.</div>
+            </div>
+            <div class="measure-tag">+ Grave</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-pretitle" style="color:var(--bordeaux);opacity:.4;">VI · Medidas</div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+     SLIDE 7 — INTERNAÇÃO COMO EXCEÇÃO
+     ════════════════════════════════════════════════════════════ -->
+    <section class="slide bg-bordeaux dark-bg texture-grain" data-slide="7" data-dust="12">
+      <div class="bg-image"
+        style="background-image:url('https://images.unsplash.com/photo-1453873531674-2151bcd01707?w=1920&q=85');filter:brightness(.3) saturate(.5) hue-rotate(-20deg);">
+      </div>
+      <div class="bg-overlay"></div>
+      <div class="slide-inner">
+        <div class="slide-number">07</div>
+        <div class="two-col lean-left">
+          <div>
+            <div class="kicker anim fade-up" style="color:var(--gold-soft);">ECA · Art. 122 — Subsidiariedade</div>
+            <h2 class="section-title anim rise d1">
+              Internação: <em>último recurso</em>
+            </h2>
+            <div class="gold-divider"></div>
+            <p class="lead anim fade-up d2" style="margin-top:1vh;opacity:.92;">
+              A internação só pode ser aplicada quando <strong>nenhuma outra medida</strong> se mostrar adequada. É
+              excepcional, breve e respeita a condição peculiar do adolescente.
+            </p>
+
+            <div style="display:flex;flex-direction:column;gap:14px;margin-top:4vh;">
+              <div class="fact-card anim slide-left d3">
+                <div class="fact-card-label">Inciso I</div>
+                <div class="fact-card-content">Ato infracional cometido mediante <strong>grave ameaça ou
+                    violência</strong> contra pessoa.</div>
+              </div>
+              <div class="fact-card anim slide-left d4">
+                <div class="fact-card-label">Inciso II</div>
+                <div class="fact-card-content"><strong>Reiteração</strong> no cometimento de outras infrações graves.
+                </div>
+              </div>
+              <div class="fact-card anim slide-left d5">
+                <div class="fact-card-label">Inciso III</div>
+                <div class="fact-card-content"><strong>Descumprimento reiterado e injustificável</strong> de medida
+                  anteriormente imposta.</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+            <div class="anim zoom d2" style="margin-bottom:2vh;">
+              <div class="stat-big glow-num" style="color:var(--gold-soft);" data-count="11664" data-count-delay="800">0
+              </div>
+              <div class="stat-label" style="color:var(--cream);">adolescentes em medidas de meio fechado<br>SINASE 2023
+              </div>
+            </div>
+
+            <div class="anim fade-up d4" style="width:80%;height:1px;background:var(--gold);opacity:.3;margin:3vh 0;">
+            </div>
+
+            <div class="anim fade-up d5" style="display:flex;gap:40px;justify-content:center;">
+              <div>
+                <div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--gold-soft);"
+                  data-count="9656" data-count-delay="1400">0</div>
+                <div style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;opacity:.7;margin-top:4px;">
+                  Internação · Semiliberdade</div>
+              </div>
+              <div>
+                <div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--gold-soft);"
+                  data-count="1786" data-count-delay="1600">0</div>
+                <div style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;opacity:.7;margin-top:4px;">
+                  Internação provisória</div>
+              </div>
+            </div>
+
+            <p class="anim fade-up d6"
+              style="margin-top:4vh;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;opacity:.75;max-width:36ch;text-align:center;">
+              Brasil, 2023 — dado oficial do Sistema Nacional de Atendimento Socioeducativo.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-pretitle" style="color:var(--gold-soft);">VII · Excepcionalidade</div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+     SLIDE 8 — CASO 1: TRÁFICO E REINCIDÊNCIA
+     ════════════════════════════════════════════════════════════ -->
+    <section class="slide bg-charcoal dark-bg texture-grain" data-slide="8">
+      <div class="bg-image"
+        style="background-image:url('https://images.unsplash.com/photo-1502635385003-ee1e6a1a742d?w=1920&q=85');filter:brightness(.3) saturate(.6) hue-rotate(-10deg);">
+      </div>
+      <div class="bg-overlay"></div>
+      <div class="slide-inner">
+        <div class="slide-number">08</div>
+        <div class="two-col">
+          <div>
+            <span class="case-tag anim fade-up">Caso clínico-jurídico · I</span>
+            <h2 class="section-title anim rise d1">
+              Tráfico e <em class="decrypt">reincidência</em>
+            </h2>
+            <div class="gold-divider"></div>
+
+            <p class="lead anim fade-up d2" style="margin-top:2vh;">
+              Adolescente de 16 anos, segunda passagem por tráfico de entorpecentes. Reside em região vulnerável, com
+              pai ausente e mãe trabalhando turnos longos. Rede de apoio fragilizada.
+            </p>
+
+            <div class="case-frame anim fade-up d4" style="margin-top:4vh;">
+              <div
+                style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--gold-soft);margin-bottom:14px;">
+                Decisão articulada</div>
+              <div style="display:grid;gap:14px;">
+                <div style="display:flex;gap:14px;align-items:start;">
+                  <div
+                    style="color:var(--gold);font-family:'Playfair Display',serif;font-style:italic;font-size:14px;flex-shrink:0;min-width:90px;">
+                    JURÍDICO</div>
+                  <div style="font-size:15px;line-height:1.5;">Internação com possibilidade de atividades externas (art.
+                    121, §1º). Subsidiariedade observada (art. 122, II).</div>
+                </div>
+                <div style="height:1px;background:rgba(201,165,87,.15);"></div>
+                <div style="display:flex;gap:14px;align-items:start;">
+                  <div
+                    style="color:var(--gold);font-family:'Playfair Display',serif;font-style:italic;font-size:14px;flex-shrink:0;min-width:90px;">
+                    CLÍNICO</div>
+                  <div style="font-size:15px;line-height:1.5;">Acompanhamento psicossocial contínuo. Trabalho com
+                    vínculo familiar e projeto de vida.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="anim slide-right d3" style="position:relative;height:65vh;">
+            <div class="image-frame duotone gold-border sweep clip-reveal" style="height:100%;">
+              <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=900&q=85"
+                alt="Cena urbana periférica" />
+            </div>
+            <div
+              style="position:absolute;top:24px;right:24px;background:var(--gold);color:var(--charcoal);padding:8px 14px;font-family:'Playfair Display',serif;font-style:italic;font-size:13px;z-index:3;box-shadow:0 4px 12px rgba(0,0,0,.3);">
+              16 anos
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-pretitle">VIII · Caso I</div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+     SLIDE 9 — CASO 2: VIOLÊNCIA NA ESCOLA
+     ════════════════════════════════════════════════════════════ -->
+    <section class="slide bg-charcoal dark-bg texture-grain" data-slide="9">
+      <div class="bg-image"
+        style="background-image:url('https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=1920&q=85');filter:brightness(.25) saturate(.5) hue-rotate(-15deg);">
+      </div>
+      <div class="bg-overlay"></div>
+      <div class="slide-inner">
+        <div class="slide-number">09</div>
+        <div class="two-col lean-right">
+          <div class="anim slide-left d2" style="position:relative;height:65vh;">
+            <div class="image-frame duotone gold-border sweep clip-reveal" style="height:100%;">
+              <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=900&q=85"
+                alt="Corredor escolar vazio" />
+            </div>
+            <div
+              style="position:absolute;top:24px;left:24px;background:var(--bordeaux);color:var(--cream);padding:8px 14px;font-family:'Playfair Display',serif;font-style:italic;font-size:13px;z-index:3;box-shadow:0 4px 12px rgba(0,0,0,.3);">
+              17 anos · grave ameaça
+            </div>
+            <div
+              style="position:absolute;bottom:24px;left:24px;right:24px;color:var(--cream);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;z-index:3;line-height:1.4;">
+              "Onde deveria haver acolhimento, houve violência."
+            </div>
+          </div>
+
+          <div>
+            <span class="case-tag anim fade-up">Caso clínico-jurídico · II</span>
+            <h2 class="section-title anim rise d1">
+              Violência <em class="decrypt">grave</em>
+            </h2>
+            <div class="gold-divider"></div>
+
+            <p class="lead anim fade-up d2" style="margin-top:2vh;">
+              Adolescente envolvido em tentativa de homicídio dentro do ambiente escolar. Vítima em risco. Histórico
+              anterior sem registros de medidas.
+            </p>
+
+            <p class="lead anim fade-up d3" style="margin-top:14px;">
+              A resposta precisa equilibrar três eixos: <strong>proteção da vítima</strong>, <strong>responsabilização
+                educativa</strong> do adolescente e <strong>reintegração</strong> ao convívio social — quando segura.
+            </p>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4vh;">
+              <div class="fact-card anim fade-up d4">
+                <div class="fact-card-label">Eixo I</div>
+                <div class="fact-card-content">Internação (art. 122, I) — grave ameaça à pessoa.</div>
+              </div>
+              <div class="fact-card anim fade-up d5">
+                <div class="fact-card-label">Eixo II</div>
+                <div class="fact-card-content">Avaliação psicológica + atendimento individual.</div>
+              </div>
+              <div class="fact-card anim fade-up d5">
+                <div class="fact-card-label">Eixo III</div>
+                <div class="fact-card-content">Programa de reintegração escolar gradual.</div>
+              </div>
+              <div class="fact-card anim fade-up d6">
+                <div class="fact-card-label">Eixo IV</div>
+                <div class="fact-card-content">Medidas protetivas à vítima e à família.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-pretitle">IX · Caso II</div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+     SLIDE 10 — CASO 3: REITERAÇÃO
+     ════════════════════════════════════════════════════════════ -->
+    <section class="slide bg-charcoal dark-bg texture-grain" data-slide="10">
+      <div class="bg-image"
+        style="background-image:url('https://images.unsplash.com/photo-1558981852-426c6c22a060?w=1920&q=85');filter:brightness(.25) saturate(.4) hue-rotate(-20deg);">
+      </div>
+      <div class="bg-overlay"></div>
+      <div class="slide-inner">
+        <div class="slide-number">10</div>
+        <div class="two-col">
+          <div>
+            <span class="case-tag anim fade-up">Caso clínico-jurídico · III</span>
+            <h2 class="section-title anim rise d1">
+              Quando a medida <em>falhou</em>
+            </h2>
+            <div class="gold-divider"></div>
+
+            <p class="lead anim fade-up d2" style="margin-top:2vh;">
+              Adolescente com três passagens registradas — roubos e agressões. Liberdade assistida cumprida
+              parcialmente. PSC interrompida. A medida anterior <em>não foi suficiente</em>. O que falhou?
+            </p>
+
+            <blockquote class="pull anim fade-up d3"
+              style="margin-top:3vh;color:var(--cream);font-size:clamp(18px,1.9vw,24px);">
+              "A reiteração raramente é só do adolescente. É da rede que não se sustentou."
+              <cite>Reflexão socioeducativa</cite>
+            </blockquote>
+
+            <p class="lead anim fade-up d5" style="margin-top:3vh;">
+              A resposta não pode ser apenas <em>endurecer</em>. Precisa <strong>reler o caso</strong>: o que do
+              contexto não foi acolhido pela medida anterior? Que vínculo se rompeu? Que oportunidade ficou de fora?
+            </p>
+          </div>
+
+          <div style="display:flex;justify-content:center;align-items:center;">
+            <svg class="network-svg" viewBox="0 0 480 480" style="max-width:480px;" xmlns="http://www.w3.org/2000/svg">
+              <g stroke="var(--gold)" stroke-width="1" fill="none" opacity=".5">
+                <line class="net-line l1 flicker-line" x1="240" y1="240" x2="240" y2="60" />
+                <line class="net-line l2 flicker-line" x1="240" y1="240" x2="420" y2="120" />
+                <line class="net-line l3 flicker-line" x1="240" y1="240" x2="420" y2="360" />
+                <line class="net-line l4 flicker-line" x1="240" y1="240" x2="240" y2="420" />
+                <line class="net-line l5 flicker-line" x1="240" y1="240" x2="60" y2="360" />
+                <line class="net-line l6 flicker-line" x1="240" y1="240" x2="60" y2="120" />
+              </g>
+
+              <g class="node-circle center breathe-bordeaux">
+                <circle cx="240" cy="240" r="78" fill="var(--bordeaux)" stroke="var(--gold)" stroke-width="2" />
+              </g>
+              <text class="center-text" x="240" y="236" text-anchor="middle" fill="var(--cream)"
+                font-family="Playfair Display" font-size="16" font-style="italic" font-weight="600">Adolescente</text>
+              <text class="center-text" x="240" y="256" text-anchor="middle" fill="var(--gold-soft)" font-family="Inter"
+                font-size="9" letter-spacing="2" font-weight="600">REINCIDENTE</text>
+
+              <g class="node-circle n1">
+                <circle cx="240" cy="60" r="42" fill="rgba(201,165,87,.12)" stroke="var(--gold)" stroke-width="1" />
+              </g>
+              <text class="t1" x="240" y="58" text-anchor="middle" fill="var(--gold-soft)"
+                font-family="Playfair Display" font-size="12" font-style="italic" font-weight="600">Justiça</text>
+              <text class="t1" x="240" y="74" text-anchor="middle" fill="var(--cream)" font-family="Inter" font-size="8"
+                opacity=".65">Vara da Infância</text>
+
+              <g class="node-circle n2">
+                <circle cx="420" cy="120" r="42" fill="rgba(201,165,87,.12)" stroke="var(--gold)" stroke-width="1" />
+              </g>
+              <text class="t2" x="420" y="118" text-anchor="middle" fill="var(--gold-soft)"
+                font-family="Playfair Display" font-size="12" font-style="italic" font-weight="600">Escola</text>
+              <text class="t2" x="420" y="134" text-anchor="middle" fill="var(--cream)" font-family="Inter"
+                font-size="8" opacity=".65">vínculo escolar</text>
+
+              <g class="node-circle n3">
+                <circle cx="420" cy="360" r="42" fill="rgba(201,165,87,.12)" stroke="var(--gold)" stroke-width="1" />
+              </g>
+              <text class="t3" x="420" y="358" text-anchor="middle" fill="var(--gold-soft)"
+                font-family="Playfair Display" font-size="12" font-style="italic" font-weight="600">CREAS</text>
+              <text class="t3" x="420" y="374" text-anchor="middle" fill="var(--cream)" font-family="Inter"
+                font-size="8" opacity=".65">meio aberto</text>
+
+              <g class="node-circle n4">
+                <circle cx="240" cy="420" r="42" fill="rgba(201,165,87,.12)" stroke="var(--gold)" stroke-width="1" />
+              </g>
+              <text class="t4" x="240" y="418" text-anchor="middle" fill="var(--gold-soft)"
+                font-family="Playfair Display" font-size="12" font-style="italic" font-weight="600">Família</text>
+              <text class="t4" x="240" y="434" text-anchor="middle" fill="var(--cream)" font-family="Inter"
+                font-size="8" opacity=".65">núcleo afetivo</text>
+
+              <g class="node-circle n5">
+                <circle cx="60" cy="360" r="42" fill="rgba(201,165,87,.12)" stroke="var(--gold)" stroke-width="1" />
+              </g>
+              <text class="t5" x="60" y="358" text-anchor="middle" fill="var(--gold-soft)"
+                font-family="Playfair Display" font-size="12" font-style="italic" font-weight="600">CAPS</text>
+              <text class="t5" x="60" y="374" text-anchor="middle" fill="var(--cream)" font-family="Inter" font-size="8"
+                opacity=".65">saúde mental</text>
+
+              <g class="node-circle n6">
+                <circle cx="60" cy="120" r="42" fill="rgba(201,165,87,.12)" stroke="var(--gold)" stroke-width="1" />
+              </g>
+              <text class="t6" x="60" y="118" text-anchor="middle" fill="var(--gold-soft)"
+                font-family="Playfair Display" font-size="12" font-style="italic" font-weight="600">Defensoria</text>
+              <text class="t6" x="60" y="134" text-anchor="middle" fill="var(--cream)" font-family="Inter" font-size="8"
+                opacity=".65">garantias</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="slide-pretitle">X · Caso III</div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+     SLIDE 11 — DEBATE MAIORIDADE
+     ════════════════════════════════════════════════════════════ -->
+    <section class="slide bg-cream light-bg texture-paper" data-slide="11">
+      <div class="bg-image"
+        style="background-image:url('https://images.unsplash.com/photo-1589994965851-a8f479c573a9?w=1920&q=85');filter:brightness(.95) saturate(.3) sepia(.35);">
+      </div>
+      <div class="bg-overlay"></div>
+      <div class="ornament-corner-tl"></div>
+      <div class="ornament-corner-br"></div>
+      <div class="slide-inner">
+        <div class="slide-number" style="color:var(--bordeaux);">11</div>
+        <div class="kicker dark anim fade-up" style="justify-content:center;text-align:center;">PEC 171/93 — o debate
+          público</div>
+        <h2 class="section-title anim rise d1" style="text-align:center;">
+          Maioridade penal: <em>manter ou reduzir</em>?
+        </h2>
+        <div class="gold-divider center"></div>
+
+        <p class="lead anim fade-up d2" style="text-align:center;margin:0 auto;max-width:75ch;">
+          O artigo 228 da Constituição estabelece a inimputabilidade penal aos menores de 18 anos. Movimentos pela
+          redução enfrentam barreiras constitucionais e científicas significativas.
+        </p>
+
+        <div class="debate-grid">
+          <div class="debate-side pro anim slide-left d3">
+            <div
+              style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--bordeaux);opacity:.8;">
+              A favor da redução</div>
+            <h4 style="margin-top:8px;">Punição compatível com o ato</h4>
+            <p>"Crimes graves cometidos por adolescentes precisam de resposta penal proporcional. A sociedade exige
+              sensação de justiça."</p>
+            <p>"A medida socioeducativa, na prática, não tem se mostrado eficaz contra crimes graves."</p>
+          </div>
+
+                    <div class="scale-wrap" style="align-self:center;">
+            <svg class="interactive-scale-svg" viewBox="0 0 300 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Pillar Base & Structure (Fixed) -->
+              <path d="M 120 230 L 180 230" stroke="var(--gold)" stroke-width="6" stroke-linecap="round"/>
+              <path d="M 130 220 L 170 220" stroke="var(--gold)" stroke-width="4" stroke-linecap="round"/>
+              <path d="M 150 70 L 150 220" stroke="var(--gold)" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="150" cy="70" r="10" fill="var(--gold)"/>
+              
+              <!-- Transversal Beam (Rotates) -->
+              <g class="scale-beam">
+                <!-- Pointer/Needle indicating balance -->
+                <path d="M 150 70 L 150 30" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>
+                
+                <!-- Main Beam -->
+                <path d="M 30 70 L 270 70" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="150" cy="70" r="4" fill="var(--charcoal)"/>
+                <circle cx="30" cy="70" r="5" fill="var(--gold)"/>
+                <circle cx="270" cy="70" r="5" fill="var(--gold)"/>
+                
+                <!-- Left Plate (Counter-rotates) -->
+                <g class="left-plate">
+                  <path d="M 30 70 L 12 145" stroke="var(--bordeaux)" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M 30 70 L 48 145" stroke="var(--bordeaux)" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M 8 145 C 8 165 52 165 52 145 Z" fill="rgba(139, 0, 0, 0.2)" stroke="var(--bordeaux)" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M 8 145 L 52 145" stroke="var(--gold-soft)" stroke-width="1" opacity="0.6"/>
+                </g>
+                
+                <!-- Right Plate (Counter-rotates) -->
+                <g class="right-plate">
+                  <path d="M 270 70 L 252 145" stroke="#3E5C3E" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M 270 70 L 288 145" stroke="#3E5C3E" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M 248 145 C 248 165 292 165 292 145 Z" fill="rgba(62, 92, 62, 0.2)" stroke="#3E5C3E" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M 248 145 L 292 145" stroke="var(--gold-soft)" stroke-width="1" opacity="0.6"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="debate-side con anim slide-right d4">
+            <div
+              style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#3E5C3E;opacity:.8;">
+              Contra a redução</div>
+            <h4 style="margin-top:8px;">Sujeito em desenvolvimento</h4>
+            <p>"Cláusula pétrea do art. 228, CF. Reduzir contraria a Doutrina da Proteção Integral e tratados
+              internacionais ratificados pelo Brasil."</p>
+            <p>"Neurociência: 2/3 a 3/4 dos jovens com comportamento violento <em>amadurecem</em> e abandonam o padrão
+              até a vida adulta."</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-pretitle" style="color:var(--bordeaux);opacity:.4;">XI · Debate</div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+     SLIDE 12 — SOLUÇÕES
+     ════════════════════════════════════════════════════════════ -->
+    <section class="slide bg-bordeaux dark-bg texture-grain" data-slide="12" data-dust="10">
+      <div class="bg-image"
+        style="background-image:url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=85');filter:brightness(.25) saturate(.5);">
+      </div>
+      <div class="bg-overlay"></div>
+      <div class="slide-inner">
+        <div class="slide-number">12</div>
+        <div class="kicker anim fade-up" style="color:var(--gold-soft);">Caminhos possíveis</div>
+        <h2 class="section-title anim rise d1">
+          O que <em>realmente</em> funciona
+        </h2>
+        <div class="gold-divider"></div>
+        <p class="lead anim fade-up d2" style="margin-top:1vh;max-width:75ch;opacity:.92;">
+          A literatura é convergente: medidas em meio aberto, com forte componente psicossocial e vínculo comunitário,
+          têm melhores resultados de reinserção do que internação prolongada.
+        </p>
+
+        <div class="three-col" style="margin-top:3vh; gap: 20px 24px; padding-bottom: 10vh;">
+          <div class="solution-card anim fade-up d3">
+            <div class="solution-num">01</div>
+            <h4 style="font-family:'Playfair Display',serif;font-size:18px;font-weight:600;margin:8px 0 6px;">
+              Prevenção primária</h4>
+            <p style="font-size:13px;line-height:1.45;opacity:.85;">
+              Investimento em educação integral, programas esportivos e culturais nas comunidades, fortalecimento de
+              vínculos familiares antes do conflito.
+            </p>
+          </div>
+          <div class="solution-card anim fade-up d4">
+            <div class="solution-num">02</div>
+            <h4 style="font-family:'Playfair Display',serif;font-size:18px;font-weight:600;margin:8px 0 6px;">Equipe
+              interprofissional</h4>
+            <p style="font-size:13px;line-height:1.45;opacity:.85;">
+              Pedagogo, psicólogo e assistente social na Vara da Infância (arts. 150-151, ECA). Avaliação integral antes
+              da decisão.
+            </p>
+          </div>
+          <div class="solution-card anim fade-up d5">
+            <div class="solution-num">03</div>
+            <h4 style="font-family:'Playfair Display',serif;font-size:18px;font-weight:600;margin:8px 0 6px;">Medidas
+              personalizadas</h4>
+            <p style="font-size:13px;line-height:1.45;opacity:.85;">
+              Plano Individual de Atendimento (PIA). Cada adolescente é avaliado pelo contexto e pelo potencial
+              pedagógico — não só pelo ato.
+            </p>
+          </div>
+          <div class="solution-card anim fade-up d5">
+            <div class="solution-num">04</div>
+            <h4 style="font-family:'Playfair Display',serif;font-size:18px;font-weight:600;margin:8px 0 6px;">Meio
+              aberto reforçado</h4>
+            <p style="font-size:13px;line-height:1.45;opacity:.85;">
+              Liberdade assistida e PSC bem estruturadas, com CREAS funcionando como rede ativa — não só de cumprimento,
+              mas de transformação.
+            </p>
+          </div>
+          <div class="solution-card anim fade-up d6">
+            <div class="solution-num">05</div>
+            <h4 style="font-family:'Playfair Display',serif;font-size:18px;font-weight:600;margin:8px 0 6px;">
+              Internação como exceção</h4>
+            <p style="font-size:13px;line-height:1.45;opacity:.85;">
+              Quando inevitável (art. 122), deve ser breve, com atividades pedagógicas reais e equipe técnica
+              qualificada. Não pode parecer prisão.
+            </p>
+          </div>
+          <div class="solution-card anim fade-up d6">
+            <div class="solution-num">06</div>
+            <h4 style="font-family:'Playfair Display',serif;font-size:18px;font-weight:600;margin:8px 0 6px;">Direito
+              + Psicologia</h4>
+            <p style="font-size:13px;line-height:1.45;opacity:.85;">
+              Integração efetiva, não decorativa. O juiz precisa do laudo, e o psicólogo precisa entender o
+              procedimento. A escuta vale tanto quanto a sentença.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-pretitle" style="color:var(--gold-soft);">XII · Caminhos</div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+     SLIDE 13 — CONCLUSÃO
+     ════════════════════════════════════════════════════════════ -->
+    <section class="slide bg-night dark-bg texture-grain" data-slide="13" data-dust="20">
+      <div class="bg-image"
+        style="background-image:url('https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=1920&q=85');filter:brightness(.3) saturate(.5) sepia(.2);">
+      </div>
+      <div class="bg-overlay"></div>
+      <div class="ornament-corner-tl"></div>
+      <div class="ornament-corner-br"></div>
+      <div class="slide-inner">
+        <div class="slide-number">13</div>
+        <div class="center-stack">
+          <div class="kicker anim fade-up" style="justify-content:center;">Considerações finais</div>
+          <h2 class="section-title anim rise d1">
+            Responsabilizar <em>é</em> proteger.
+          </h2>
+          <div class="gold-divider center"></div>
+
+          <p class="lead anim fade-up d2" style="margin:3vh auto 0;text-align:center;">
+            O adolescente que comete um ato infracional não escolheu sozinho o caminho que o trouxe ali. Não isenta —
+            mas explica. E muda o que a resposta jurídica precisa fazer.
+          </p>
+
+          <div class="path-line">
+            <div class="path-node"><span class="decrypt" data-delay="500">Ato</span></div>
+            <div class="path-arrow"></div>
+            <div class="path-node"><span class="decrypt" data-delay="850">Escuta</span></div>
+            <div class="path-arrow"></div>
+            <div class="path-node"><span class="decrypt" data-delay="1200">Medida</span></div>
+            <div class="path-arrow"></div>
+            <div class="path-node final"><span class="decrypt" data-delay="1550">Sujeito</span></div>
+          </div>
+
+          <blockquote class="pull anim fade-up d6"
+            style="margin:5vh auto 0;text-align:left;padding-left:36px;max-width:62ch;font-size:clamp(22px,2.6vw,32px);">
+            Direito e Psicologia não disputam o adolescente.<br>
+            Eles se completam para <em style="color:var(--gold);">enxergá-lo inteiro</em> — e devolvê-lo, sempre que
+            possível, à possibilidade de outro futuro.
+            <cite>Encerramento</cite>
+          </blockquote>
+        </div>
+      </div>
+      <div class="slide-pretitle">XIII · Fim</div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+     SLIDE 14 — EQUIPE / CRÉDITOS
+     ════════════════════════════════════════════════════════════ -->
+    <section class="slide bg-night dark-bg texture-paper" data-slide="14">
+      <div class="bg-image"
+        style="background-image:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=85');filter:brightness(.18) saturate(.45);">
+      </div>
+      <div class="bg-overlay"></div>
+      <div class="ornament-corner-tl"></div>
+      <div class="ornament-corner-br"></div>
+      <div class="slide-inner" style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; padding: 4vh 4vw;">
+        <div class="slide-number">14</div>
+        <div class="center-stack" style="width: 100%; max-width: 1100px;">
+          <div class="kicker anim fade-up" style="justify-content:center;">Ficha Técnica</div>
+          <h2 class="section-title anim rise d1" style="font-size: clamp(24px, 3.5vw, 42px); text-align: center; margin-bottom: 5px;">
+            Membros do <em>Projeto</em>
+          </h2>
+          <div class="gold-divider center" style="margin-bottom: 3vh;"></div>
+
+          <div class="credits-grid anim fade-up d3">
+            <div class="credit-card">
+              <div class="credit-name">Ana Claudia Nunes de Sousa</div>
+              <div class="credit-id">Matrícula: 01614549</div>
+            </div>
+            <div class="credit-card">
+              <div class="credit-name">Benilsia Araujo Almeida</div>
+              <div class="credit-id">Matrícula: 01604725</div>
+            </div>
+            <div class="credit-card">
+              <div class="credit-name">David Sampaio Ferreira Araujo</div>
+              <div class="credit-id">Matrícula: 01629656</div>
+            </div>
+            <div class="credit-card">
+              <div class="credit-name">Gemima de Sousa dos Santos Macêdo</div>
+              <div class="credit-id">Matrícula: 01636057</div>
+            </div>
+            <div class="credit-card">
+              <div class="credit-name">Marcilene Miranda de Almeida</div>
+              <div class="credit-id">Matrícula: 01596922</div>
+            </div>
+            <div class="credit-card">
+              <div class="credit-name">Maria da Conceição Pereira da Cunha</div>
+              <div class="credit-id">Matrícula: 01606213</div>
+            </div>
+            <div class="credit-card">
+              <div class="credit-name">Maria Gabriela Rocha de Araújo</div>
+              <div class="credit-id">Matrícula: 01615985</div>
+            </div>
+            <div class="credit-card">
+              <div class="credit-name">Matheus Moreira Braúna</div>
+              <div class="credit-id">Matrícula: 01626869</div>
+            </div>
+            <div class="credit-card">
+              <div class="credit-name">Nicolas Fontenele Escórcio</div>
+              <div class="credit-id">Matrícula: 01605781</div>
+            </div>
+            <div class="credit-card">
+              <div class="credit-name">Renata de Sousa Pereira</div>
+              <div class="credit-id">Matrícula: 01606215</div>
+            </div>
+            <div class="credit-card">
+              <div class="credit-name">Sthefany Vitoria Rodrigues de Araujo</div>
+              <div class="credit-id">Matrícula: 01608620</div>
+            </div>
+            <div class="credit-card">
+              <div class="credit-name">Thâmila Costa da Silva</div>
+              <div class="credit-id">Matrícula: 01628458</div>
+            </div>
+            <div class="credit-card" style="grid-column: 2 / span 1;">
+              <div class="credit-name">Vitória Ellen Ferreira de Oliveira</div>
+              <div class="credit-id">Matrícula: 01620284</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-pretitle">XIV · Equipe</div>
+    </section>
+
+  </div>
+
+  <!-- Controles -->
+  <div class="controls">
+    <button id="theme-toggle" aria-label="Modo Luxo Noturno" style="margin-right:15px; border-radius:50%;">☾</button>
+    <button id="prev" aria-label="Anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+    <div class="counter"><strong id="cur">1</strong> / <span id="tot">14</span></div>
+    <button id="next" aria-label="Próximo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14">
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    /* ════════════════════════════════════════════════════════════
+       ODOMETER / COUNTER ANIMATIONS (Anim #8, #10)
+       ════════════════════════════════════════════════════════════ */
+    function animateCounter(el, target, duration = 1400, suffix = '') {
+      const start = 0;
+      const startTime = performance.now();
+      const isInteger = Number.isInteger(target);
+      function tick(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = start + (target - start) * eased;
+        el.textContent = (isInteger ? Math.round(current) : current.toFixed(1))
+          .toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       LETTER-BY-LETTER SETUP (Anim #4)
+       ════════════════════════════════════════════════════════════ */
+    function setupLetterReveal(el) {
+      if (el.dataset.processed) return;
+      el.dataset.processed = '1';
+      const text = el.textContent;
+      const words = text.split(' ');
+      el.innerHTML = words.map((word, wi) => {
+        const chars = word.split('').map((c, ci) => {
+          const totalIdx = words.slice(0, wi).reduce((acc, w) => acc + w.length, 0) + ci;
+          return `<span class="char" style="transition-delay:${.3 + totalIdx * 0.03}s">${c}</span>`;
+        }).join('');
+        return `<span class="word">${chars}</span>`;
+      }).join(' ');
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       PARTICLE DUST INJETOR (Anim #3)
+       ════════════════════════════════════════════════════════════ */
+    function injectDust(slide, count = 14) {
+      if (slide.querySelector('.dust-layer')) return;
+      const layer = document.createElement('div');
+      layer.className = 'dust-layer';
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('span');
+        p.className = 'dust-particle';
+        p.style.left = (Math.random() * 100) + '%';
+        p.style.animationDuration = (12 + Math.random() * 10) + 's';
+        p.style.animationDelay = (Math.random() * 12) + 's';
+        p.style.opacity = .25 + Math.random() * .5;
+        const size = 2 + Math.random() * 4;
+        p.style.width = p.style.height = size + 'px';
+        layer.appendChild(p);
+      }
+      slide.appendChild(layer);
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       NAVEGAÇÃO + TRIGGERS
+       ════════════════════════════════════════════════════════════ */
+    let slides, totalSlides, idx = 0;
+    const curEl = document.getElementById('cur');
+    const totEl = document.getElementById('tot');
+    const progEl = document.getElementById('progress');
+
+    function activateSlide(slide) {
+      // Letter reveal
+      slide.querySelectorAll('.letter-reveal').forEach(setupLetterReveal);
+      // Particle dust em slides marcados
+      if (slide.dataset.dust) injectDust(slide, parseInt(slide.dataset.dust));
+      // Counters
+      slide.querySelectorAll('[data-count]').forEach(el => {
+        if (el.dataset.counted) return;
+        el.dataset.counted = '1';
+        const target = parseFloat(el.dataset.count);
+        const delay = parseInt(el.dataset.countDelay || '600');
+        const suffix = el.dataset.countSuffix || '';
+        el.textContent = '0';
+        setTimeout(() => animateCounter(el, target, 1400, suffix), delay);
+      });
+
+      // Decrypt titles
+      triggerDecrypt(slide);
+    }
+
+    function go(n) {
+      if (n < 0 || n >= totalSlides) return;
+
+      let wipe = document.querySelector('.glass-wipe');
+      if (!wipe) {
+        wipe = document.createElement('div');
+        wipe.className = 'glass-wipe';
+        document.body.appendChild(wipe);
+      }
+      wipe.style.transition = 'none';
+      wipe.style.left = '-100%';
+      void wipe.offsetWidth;
+      wipe.classList.add('wiping');
+
+      slides[idx].classList.add('leaving');
+      slides[idx].classList.remove('active');
+      setTimeout(() => slides[idx].classList.remove('leaving'), 900);
+      idx = n;
+
+      setTimeout(() => {
+        slides[idx].classList.add('active');
+        curEl.textContent = idx + 1;
+        progEl.style.width = ((idx + 1) / totalSlides * 100) + '%';
+
+        // Atualiza Nav de Constelação
+        document.querySelectorAll('.const-dot').forEach((d, i) => {
+          d.classList.toggle('active', i === idx);
+        });
+
+        activateSlide(slides[idx]);
+      }, 150);
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       GLOBAL PARALLAX, SPOTLIGHT & SHADOW
+       ════════════════════════════════════════════════════════════ */
+    function initGlobalMouseFX() {
+      if (window.matchMedia("(pointer: coarse)").matches) return;
+      document.addEventListener('mousemove', (e) => {
+        const activeSlide = document.querySelector('.slide.active');
+        if (!activeSlide) return;
+
+        // Spotlight
+        const overlay = activeSlide.querySelector('.bg-overlay');
+        if (overlay) {
+          overlay.style.setProperty('--mouse-x', `${e.clientX}px`);
+          overlay.style.setProperty('--mouse-y', `${e.clientY}px`);
+        }
+
+        // Background Parallax
+        const bg = activeSlide.querySelector('.bg-image');
+        if (bg) {
+          const offsetX = (e.clientX / window.innerWidth - 0.5) * -40;
+          const offsetY = (e.clientY / window.innerHeight - 0.5) * -40;
+          bg.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(1.12)`;
+        }
+
+        // Dynamic Shadow
+        activeSlide.querySelectorAll('.fact-card, .case-frame').forEach(el => {
+          if (el.classList.contains('focus-dim')) return;
+          const dropX = (e.clientX / window.innerWidth - 0.5) * -25;
+          const dropY = (e.clientY / window.innerHeight - 0.5) * -25;
+          el.style.boxShadow = `${dropX}px ${dropY}px 30px rgba(0,0,0,0.35)`;
+        });
+
+        // Glassmorphism Glow Border (Slide 12)
+        activeSlide.querySelectorAll('.solution-card').forEach(card => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+        });
+      });
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       DECRYPT TYPOGRAPHY
+       ════════════════════════════════════════════════════════════ */
+    function triggerDecrypt(slide) {
+      const elements = slide.querySelectorAll('.decrypt');
+      elements.forEach(el => {
+        if (el.timeoutId) clearTimeout(el.timeoutId);
+        if (el.intervalId) clearInterval(el.intervalId);
+
+        const original = el.dataset.original || el.textContent;
+        el.dataset.original = original;
+        
+        const delay = parseInt(el.dataset.delay) || 0;
+        if (delay > 0) {
+          el.textContent = "";
+        }
+
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*()1234567890";
+        let iter = 0;
+
+        el.timeoutId = setTimeout(() => {
+          el.intervalId = setInterval(() => {
+            el.textContent = original.split('').map((c, i) => {
+              if (c === ' ') return ' ';
+              if (i < iter) return original[i];
+              return chars[Math.floor(Math.random() * chars.length)];
+            }).join('');
+            iter += 0.5;
+            if (iter >= original.length) {
+              clearInterval(el.intervalId);
+              el.intervalId = null;
+            }
+          }, 40);
+        }, delay);
+      });
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       THEME TOGGLE
+       ════════════════════════════════════════════════════════════ */
+    function initThemeToggle() {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        document.body.classList.toggle('luxury-dark');
+        btn.style.background = document.body.classList.contains('luxury-dark') ? 'var(--gold)' : 'transparent';
+        btn.style.color = document.body.classList.contains('luxury-dark') ? 'var(--charcoal)' : 'var(--gold)';
+      });
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       CURSOR MAGNÉTICO SETUP
+       ════════════════════════════════════════════════════════════ */
+    function initCursor() {
+      if (window.matchMedia("(pointer: coarse)").matches) return; // Ignora em telas touch
+
+      const cursorDot = document.createElement('div');
+      cursorDot.className = 'cursor-dot';
+      const cursorOutline = document.createElement('div');
+      cursorOutline.className = 'cursor-outline';
+      document.body.appendChild(cursorDot);
+      document.body.appendChild(cursorOutline);
+
+      let mouseX = window.innerWidth / 2;
+      let mouseY = window.innerHeight / 2;
+      let outlineX = mouseX;
+      let outlineY = mouseY;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        cursorDot.style.left = `${mouseX}px`;
+        cursorDot.style.top = `${mouseY}px`;
+      });
+
+      function animateCursor() {
+        outlineX += (mouseX - outlineX) * 0.15;
+        outlineY += (mouseY - outlineY) * 0.15;
+        cursorOutline.style.left = `${outlineX}px`;
+        cursorOutline.style.top = `${outlineY}px`;
+        requestAnimationFrame(animateCursor);
+      }
+      animateCursor();
+
+      // Hover effect nos elementos interativos
+      const interactives = document.querySelectorAll('button, .fact-card, .case-frame, .measure-item, .solution-card, .gravity-row, .debate-side, .credit-card');
+      interactives.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursorOutline.classList.add('expand');
+          cursorDot.classList.add('expand');
+        });
+        el.addEventListener('mouseleave', () => {
+          cursorOutline.classList.remove('expand');
+          cursorDot.classList.remove('expand');
+        });
+      });
+    }
+
+      /* ════════════════════════════════════════════════════════════
+         EFEITO 3D TILT NOS CARDS
+         ════════════════════════════════════════════════════════════ */
+      function initTilt() {
+        if (window.matchMedia("(pointer: coarse)").matches) return;
+        const cards = document.querySelectorAll('.fact-card, .case-frame, .measure-item, .solution-card, .tilt-card, .credit-card');
+        cards.forEach(card => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -6;
+            const rotateY = ((x - centerX) / centerX) * 6;
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+        });
+      }
+
+      /* ════════════════════════════════════════════════════════════
+         CINEMATIC FOCUS
+         ════════════════════════════════════════════════════════════ */
+      function initCinematicFocus() {
+        const focusElements = document.querySelectorAll('.case-frame, .fact-card, blockquote.pull');
+        focusElements.forEach(el => {
+          el.addEventListener('mouseenter', () => {
+            el.classList.add('focus-target');
+            const slide = el.closest('.slide');
+            slide.querySelectorAll('h1, h2, p, .image-frame, .network-svg, .fact-card, .case-frame, blockquote, .stat-big, .debate-side').forEach(sibling => {
+              if (sibling !== el && !el.contains(sibling)) sibling.classList.add('focus-dim');
+            });
+          });
+          el.addEventListener('mouseleave', () => {
+            el.classList.remove('focus-target');
+            const slide = el.closest('.slide');
+            slide.querySelectorAll('.focus-dim').forEach(sibling => sibling.classList.remove('focus-dim'));
+          });
+        });
+      }
+
+      /* ════════════════════════════════════════════════════════════
+         BALANÇA INTERATIVA
+         ════════════════════════════════════════════════════════════ */
+            function initInteractiveScale() {
+        const proCard = document.querySelector('.debate-side.pro');
+        const conCard = document.querySelector('.debate-side.con');
+        const beam = document.querySelector('.scale-beam');
+        const leftPlate = document.querySelector('.left-plate');
+        const rightPlate = document.querySelector('.right-plate');
+
+        if (proCard && conCard && beam && leftPlate && rightPlate) {
+          let currentAngle = 0;
+          let targetAngle = 0;
+          let velocity = 0;
+          let animationFrameId = null;
+
+          function updateSwing() {
+            const spring = 0.08;
+            const damping = 0.82;
+            const force = targetAngle - currentAngle;
+            velocity += force * spring;
+            velocity *= damping;
+            currentAngle += velocity;
+
+            beam.style.transform = `rotate(${currentAngle}deg)`;
+            leftPlate.style.transform = `rotate(${-currentAngle}deg)`;
+            rightPlate.style.transform = `rotate(${-currentAngle}deg)`;
+
+            if (Math.abs(velocity) > 0.005 || Math.abs(targetAngle - currentAngle) > 0.05) {
+              animationFrameId = requestAnimationFrame(updateSwing);
+            } else {
+              animationFrameId = null;
+              currentAngle = targetAngle;
+              beam.style.transform = `rotate(${targetAngle}deg)`;
+              leftPlate.style.transform = `rotate(${-targetAngle}deg)`;
+              rightPlate.style.transform = `rotate(${-targetAngle}deg)`;
+            }
+          }
+
+          function startSwing(angle) {
+            targetAngle = angle;
+            if (!animationFrameId) {
+              updateSwing();
+            }
+          }
+
+          proCard.addEventListener('mouseenter', () => startSwing(-12));
+          proCard.addEventListener('mouseleave', () => startSwing(0));
+          conCard.addEventListener('mouseenter', () => startSwing(12));
+          conCard.addEventListener('mouseleave', () => startSwing(0));
+        }
+      }
+
+      function initDeck() {
+        slides = document.querySelectorAll('.slide');
+        totalSlides = slides.length;
+        totEl.textContent = totalSlides;
+        if (slides[0]) {
+          slides[0].classList.add('active');
+          activateSlide(slides[0]);
+          progEl.style.width = (1 / totalSlides * 100) + '%';
+        }
+
+        // Build Constellation Nav
+        const constNav = document.getElementById('const-nav');
+        if (constNav) {
+          for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'const-dot';
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => go(i));
+            constNav.appendChild(dot);
+          }
+        }
+        document.getElementById('next').addEventListener('click', () => go(idx + 1));
+        document.getElementById('prev').addEventListener('click', () => go(idx - 1));
+        document.addEventListener('keydown', e => {
+          if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(idx + 1); }
+          if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(idx - 1); }
+          if (e.key === 'Home') go(0);
+          if (e.key === 'End') go(totalSlides - 1);
+          if (e.key === 'Escape') go(0);
+        });
+        let touchX = null;
+        document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; });
+        document.addEventListener('touchend', e => {
+          if (touchX === null) return;
+          const dx = e.changedTouches[0].clientX - touchX;
+          if (Math.abs(dx) > 50) go(dx < 0 ? idx + 1 : idx - 1);
+          touchX = null;
+        });
+
+        initCursor();
+        initTilt();
+        initCinematicFocus();
+        initInteractiveScale();
+        initHighlighter();
+        initGlobalMouseFX();
+        initThemeToggle();
+
+        // Navegação por Scroll do Mouse (Wheel) com debounce
+        let isScrolling = false;
+        document.addEventListener('wheel', (e) => {
+          if (isScrolling) return;
+          if (Math.abs(e.deltaY) > 40) {
+            isScrolling = true;
+            if (e.deltaY > 0) go(idx + 1);
+            else go(idx - 1);
+            setTimeout(() => { isScrolling = false; }, 1200); // 1.2s de cooldown para a animação completar
+          }
+        }, { passive: true });
+      }
+
+      window.initDeck = initDeck;
+  </script>
+  <script>document.addEventListener("DOMContentLoaded", initDeck);</script>
+</body>
+
+</html>
